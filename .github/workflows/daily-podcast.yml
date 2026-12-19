@@ -43,11 +43,13 @@ jobs:
       - name: Gom tin, viết kịch bản, đọc giọng nói
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
-          ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
-          TTS_PROVIDER: ${{ vars.TTS_PROVIDER || 'auto' }}
+          # Giọng đọc: mặc định Microsoft Edge TTS (miễn phí, không cần khoá)
+          TTS_PROVIDER: ${{ vars.TTS_PROVIDER || 'edge' }}
           EDGE_VOICE: ${{ vars.EDGE_VOICE }}
+          # Khi cần dùng lại ElevenLabs: bỏ dấu # ở 3 dòng dưới và đặt biến TTS_PROVIDER = elevenlabs
+          # ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          # ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+          # ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
           TARGET_MINUTES: ${{ vars.TARGET_MINUTES || '8' }}
           NUM_STORIES: ${{ vars.NUM_STORIES || '8' }}
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/

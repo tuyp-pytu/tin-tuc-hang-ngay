@@ -1,4 +1,9 @@
-"""Đọc kịch bản thành giọng nói bằng ElevenLabs và ghép thành một file MP3."""
+"""Đọc kịch bản thành giọng nói (MP3).
+
+Dịch vụ chọn bằng biến TTS_PROVIDER (mặc định: edge - miễn phí, không cần khoá).
+Muốn thêm dịch vụ mới (Google Cloud TTS, FPT.AI, Viettel AI...): viết hàm
+`_synthesize_<tên>(script, out)` rồi đăng ký vào PROVIDERS ở cuối file.
+"""
 from __future__ import annotations
 
 import logging
@@ -58,22 +63,23 @@ def _tts(text: str, prev: str, nxt: str) -> bytes:
     raise RuntimeError("ElevenLabs thất bại sau nhiều lần thử")
 
 
-PROVIDER = (os.environ.get("TTS_PROVIDER") or "auto").lower()  # auto | elevenlabs | edge
+PROVIDER = (os.environ.get("TTS_PROVIDER") or "edge").lower()
 EDGE_VOICE = os.environ.get("EDGE_VOICE") or "vi-VN-HoaiMyNeural"  # hoặc vi-VN-NamMinhNeural (giọng nam)
 EDGE_RATE = os.environ.get("EDGE_RATE") or "+0%"
 
 
 def synthesize(script: str, out: Path) -> str:
-    """Đọc kịch bản. Trả về tên dịch vụ đã dùng."""
-    use_eleven = PROVIDER == "elevenlabs" or (PROVIDER == "auto" and os.environ.get("ELEVENLABS_API_KEY"))
-    if use_eleven:
-        try:
-            _synthesize_elevenlabs(script, out)
-            return "ElevenLabs"
-        except Exception as e:  # noqa: BLE001
-            if PROVIDER == "elevenlabs":
-                raise
-            log.error("ElevenLabs lỗi (%s) - chuyển sang giọng Microsoft Edge miễn phí", e)
+    """Đọc kịch bản bằng dịch vụ đã chọn; nếu lỗi thì dùng Edge TTS. Trả về tên dịch vụ đã dùng."""
+    if PROVIDER not in PROVIDERS:
+        raise ValueError(f"TTS_PROVIDER không hợp lệ: {PROVIDER}. Chọn một trong: {', '.join(PROVIDERS)}")
+    name, fn = PROVIDERS[PROVIDER]
+    try:
+        fn(script, out)
+        return name
+    except Exception as e:  # noqa: BLE001
+        if PROVIDER == "edge":
+            raise
+        log.error("%s lỗi (%s) - chuyển sang Microsoft Edge TTS", name, e)
     _synthesize_edge(script, out)
     return "Microsoft Edge TTS"
 
@@ -114,6 +120,13 @@ def _synthesize_elevenlabs(script: str, out: Path) -> None:
                             "-i", str(lst), "-c", "copy", str(out)], check=True)
         else:
             out.write_bytes(b"".join(p.read_bytes() for p in parts))
+
+
+# Thêm dịch vụ mới vào đây: "tên": ("Tên hiển thị", hàm)
+PROVIDERS = {
+    "edge": ("Microsoft Edge TTS", _synthesize_edge),
+    "elevenlabs": ("ElevenLabs", _synthesize_elevenlabs),
+}
 
 
 def duration_seconds(path: Path) -> int:
