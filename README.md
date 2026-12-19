@@ -5,8 +5,10 @@ Mỗi sáng **9:00 (giờ Việt Nam)**, GitHub Actions sẽ:
 1. **Gom tin** trong ~30 giờ qua từ RSS (hoặc quét trang chủ nếu RSS hỏng) của các báo chính luận
    — Nhân Dân, Báo Chính phủ, QĐND, CAND, VietnamPlus (TTXVN), VTV — và các báo lớn: VnExpress, Tuổi Trẻ,
    Thanh Niên, Dân Trí. Sửa danh sách trong `podcast/sources.py`.
-2. **Chọn tin quan trọng** (ưu tiên báo chính luận và sự kiện nhiều báo cùng đưa), tải nội dung bài,
-   **viết tóm tắt và kịch bản** bằng Claude.
+2. **Chọn tin quan trọng** (ưu tiên báo chính luận và sự kiện nhiều báo cùng đưa), gộp các bài cùng sự kiện
+   để đối chiếu nguồn, tải nội dung bài, **viết tóm tắt và kịch bản** bằng Claude theo khung
+   [`podcast/khung_kich_ban.md`](podcast/khung_kich_ban.md) (sửa file này để đổi cách viết).
+   Văn bản được làm sạch: bỏ nhãn [Ảnh]/[Video], dòng ghi nguồn, chú thích ảnh; đọc đúng ngày tháng, viết tắt.
 3. **Đọc thành giọng nói** bằng Microsoft Edge TTS (miễn phí, không cần khoá). Có sẵn mã cho ElevenLabs
    và dễ thêm dịch vụ khác (Google Cloud TTS, FPT.AI, Viettel AI…) trong `podcast/tts.py`.
 4. **Đăng lên GitHub Pages**: trang web cài được trên điện thoại (PWA) + nguồn RSS podcast `feed.xml`.
@@ -23,8 +25,8 @@ Mỗi sáng **9:00 (giờ Việt Nam)**, GitHub Actions sẽ:
      |---|---|---|
      | `TTS_PROVIDER` | `edge` | Dịch vụ giọng đọc. Dịch vụ khác lỗi thì tự quay về `edge` |
      | `EDGE_VOICE` | `vi-VN-HoaiMyNeural` | Giọng Edge TTS: `vi-VN-HoaiMyNeural` (nữ) hoặc `vi-VN-NamMinhNeural` (nam) |
-     | `TARGET_MINUTES` | `8` | Độ dài mong muốn (phút) |
-     | `NUM_STORIES` | `8` | Số tin mỗi tập |
+     | `NUM_VN` | `5` | Số tin trong nước (mục Tin nóng / chính trị – xã hội) |
+     | `NUM_WORLD` | `4` | Số tin chính trị thế giới |
 4. **Actions → Podcast tin tức hằng ngày → Run workflow** để chạy thử ngay
    — nhớ chọn nhánh **main** (tích *dry run* để chỉ xem kịch bản trong artifact `kich-ban`).
 

@@ -14,6 +14,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from .sources import SOURCES
+from .textclean import clean, first_sentences, is_junk_paragraph
 
 log = logging.getLogger(__name__)
 
@@ -28,7 +29,9 @@ PER_SOURCE_LIMIT = 40
 class Item:
     id: str
     source: str
+    spoken: str
     weight: int
+    section: str | None
     title: str
     link: str
     summary: str = ""
@@ -39,6 +42,19 @@ class Item:
 def _clean(text: str) -> str:
     text = BeautifulSoup(text or "", "html.parser").get_text(" ")
     return re.sub(r"\s+", " ", text).strip()
+
+
+def _rss_summary(html: str) -> str:
+    """Sapo trong RSS: bỏ ảnh, danh sách tin liên quan; lấy trọn câu."""
+    soup = BeautifulSoup(html or "", "html.parser")
+    for tag in soup(["ul", "ol", "li", "img", "figure", "figcaption", "table", "script", "style"]):
+        tag.decompose()
+    # Tiêu đề các bài liên quan thường là thẻ <a> đứng riêng sau sapo
+    for a in soup.find_all("a"):
+        if len(a.get_text(" ").split()) > 4:
+            a.decompose()
+    text = clean(re.sub(r"\s+", " ", soup.get_text(" ")).strip())
+    return first_sentences(text, 80)
 
 
 def _get(url: str) -> requests.Response | None:
@@ -54,7 +70,7 @@ def _get(url: str) -> requests.Response | None:
 
 def _from_rss(src: dict) -> list[dict]:
     out = []
-    for url in src["rss"]:
+    for url, section in src["rss"]:
         r = _get(url)
         if not r:
             continue
@@ -66,10 +82,11 @@ def _from_rss(src: dict) -> list[dict]:
                     ts = calendar.timegm(e[key])
                     break
             out.append({
-                "title": _clean(e.get("title", "")),
+                "title": clean(_clean(e.get("title", "")), dateline=False),
                 "link": e.get("link", ""),
-                "summary": _clean(e.get("summary", ""))[:500],
+                "summary": _rss_summary(e.get("summary", "")),
                 "published": ts,
+                "section": section,
             })
     return out
 
@@ -90,7 +107,8 @@ def _from_homepage(src: dict) -> list[dict]:
         if len(title.split()) < 6 or not re.search(r"(\.html?|\.htm|-\d{5,}|/post\d+)", href):
             continue
         seen.add(href)
-        out.append({"title": title, "link": href, "summary": "", "published": None})
+        out.append({"title": clean(title, dateline=False), "link": href, "summary": "",
+                    "published": None, "section": None})
     return out
 
 
@@ -100,13 +118,16 @@ def _collect_source(src: dict) -> list[dict]:
         log.info("RSS của %s không dùng được, quét trang chủ", src["name"])
         items = _from_homepage(src)
     now = time.time()
-    fresh, seen = [], set()
+    fresh, seen = [], {}
     for it in items:
-        if not it["title"] or not it["link"] or it["link"] in seen:
+        if not it["title"] or not it["link"]:
+            continue
+        if it["link"] in seen:  # cùng bài xuất hiện ở nhiều chuyên mục: giữ thông tin mục
+            seen[it["link"]]["section"] = seen[it["link"]]["section"] or it["section"]
             continue
         if it["published"] and now - it["published"] > MAX_AGE_HOURS * 3600:
             continue
-        seen.add(it["link"])
+        seen[it["link"]] = it
         fresh.append(it)
     log.info("%s: %d tin", src["name"], len(fresh))
     return fresh[:PER_SOURCE_LIMIT]
@@ -118,7 +139,8 @@ def collect_all() -> list[Item]:
     items: list[Item] = []
     for src, rows in zip(SOURCES, results):
         for row in rows:
-            items.append(Item(id=f"t{len(items)}", source=src["name"], weight=src["weight"], **row))
+            items.append(Item(id=f"t{len(items)}", source=src["name"], spoken=src["spoken"],
+                              weight=src["weight"], **row))
     log.info("Tổng cộng %d tin từ %d nguồn", len(items), sum(1 for r in results if r))
     return items
 
@@ -129,14 +151,20 @@ def fetch_body(item: Item, max_chars: int = 4000) -> str:
     if not r:
         return item.summary
     soup = BeautifulSoup(r.content, "html.parser")
-    for tag in soup(["script", "style", "nav", "header", "footer", "aside", "form"]):
+    for tag in soup(["script", "style", "nav", "header", "footer", "aside", "form", "figure",
+                     "figcaption", "table", "ul", "ol", "iframe", "video", "noscript"]):
         tag.decompose()
-    container = soup.find("article") or soup.find(class_=re.compile(r"(detail|content|article|body)", re.I)) or soup
-    paras = [_clean(p.get_text(" ")) for p in container.find_all("p")]
-    text = "\n".join(p for p in paras if len(p) > 40)
+    for tag in soup.find_all(class_=re.compile(r"(relate|lien-quan|box-tin|tag|caption|author|social|share|"
+                                                 r"comment|banner|ads?\b)", re.I)):
+        tag.decompose()
+    container = (soup.find(class_=re.compile(r"(detail[-_]?(content|body)|article[-_]?(content|body)|"
+                                             r"content[-_]?detail|singular-content|cms-body)", re.I))
+                 or soup.find("article") or soup)
+    paras = [clean(_clean(p.get_text(" "))) for p in container.find_all("p")]
+    text = "\n".join(p for p in paras if not is_junk_paragraph(p))
     if not text:
         meta = soup.find("meta", attrs={"property": "og:description"})
-        text = meta["content"] if meta and meta.get("content") else item.summary
+        text = clean(meta["content"]) if meta and meta.get("content") else item.summary
     return text[:max_chars]
 
 

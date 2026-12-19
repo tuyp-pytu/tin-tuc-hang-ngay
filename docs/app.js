@@ -31,14 +31,24 @@ function show(ep, autoplay = false) {
   audio.playbackRate = +localStorage.getItem("speed") || 1;
 
   const ol = $("#stories");
-  ol.replaceChildren(...(ep.stories || []).map((s) =>
-    el("li", {},
+  const LABEL = { vn: "Tin nóng / Chính trị – Xã hội", world: "Chính trị thế giới" };
+  let lastSection = null, n = 0;
+  const rows = [];
+  (ep.stories || []).forEach((s) => {
+    if (s.section && s.section !== lastSection) {
+      rows.push(el("li", { class: "section" }, LABEL[s.section] || s.section));
+      lastSection = s.section;
+    }
+    rows.push(el("li", { value: ++n },
       el("div", { class: "cat" }, s.category || ""),
       el("strong", {}, s.headline),
       el("div", {}, s.summary),
+      (s.experts || []).length ? el("div", { class: "experts" }, s.experts.map((x) => el("div", {}, "💬 " + x))) : "",
       el("div", { class: "src" }, (s.sources || []).map((x) =>
         el("a", { href: x.url, target: "_blank", rel: "noopener" }, x.name + " ↗")))
-    )));
+    ));
+  });
+  ol.replaceChildren(...rows);
 
   document.querySelectorAll(".list button").forEach((b) => b.classList.toggle("active", b.dataset.date === ep.date));
   if ("mediaSession" in navigator) {

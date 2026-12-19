@@ -1,7 +1,8 @@
-"""Biên tập: chọn tin quan trọng, viết tóm tắt và kịch bản podcast bằng Claude.
+"""Biên tập: chọn tin, viết tóm tắt và kịch bản theo khung `khung_kich_ban.md`.
 
-Nếu không có ANTHROPIC_API_KEY, dùng chế độ dự phòng (xếp hạng theo độ phủ + trọng số nguồn,
-kịch bản ghép từ sapo của bài báo).
+- Có ANTHROPIC_API_KEY: Claude chọn tin, đối chiếu nguồn và viết kịch bản theo khung.
+- Không có khoá: chế độ dự phòng, dựng kịch bản theo cùng bố cục từ lời dẫn của bài báo
+  (không có phần góc nhìn chuyên gia / đánh giá vì không được tự tạo nhận định).
 """
 from __future__ import annotations
 
@@ -9,17 +10,88 @@ import json
 import logging
 import os
 import re
-from collections import Counter
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from .fetch import Item, fetch_bodies
+from .textclean import clean, first_sentences, sentences
 
 log = logging.getLogger(__name__)
 
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
-NUM_STORIES = int(os.environ.get("NUM_STORIES", "8"))
-TARGET_MINUTES = int(os.environ.get("TARGET_MINUTES", "8"))
+NUM_VN = int(os.environ.get("NUM_VN", "5"))
+NUM_WORLD = int(os.environ.get("NUM_WORLD", "4"))
 PODCAST_NAME = os.environ.get("PODCAST_NAME", "Tin tức hằng ngày")
+TEMPLATE = (Path(__file__).parent / "khung_kich_ban.md").read_text("utf-8")
+TZ = ZoneInfo("Asia/Ho_Chi_Minh")
+SECTION_LABEL = {"vn": "Trong nước", "world": "Thế giới"}
 
+# Dấu hiệu tin quốc tế (dùng khi nguồn RSS không ghi rõ chuyên mục)
+WORLD_HINTS = re.compile(
+    r"\b(Mỹ|Hoa Kỳ|Trung Quốc|Nga|Ukraine|Nhật Bản|Hàn Quốc|Triều Tiên|Ấn Độ|Pháp|Đức|Anh|Israel|Iran|"
+    r"Gaza|Hamas|Palestine|Liên hợp quốc|LHQ|EU|châu Âu|NATO|ASEAN|Thái Lan|Campuchia|Lào|Indonesia|"
+    r"Philippines|Malaysia|Singapore|Myanmar|Australia|Canada|Brazil|Venezuela|Mexico|Thổ Nhĩ Kỳ|Syria|"
+    r"Ả Rập|Trump|Putin|Tập Cận Bình|Zelensky|Nhà Trắng|Điện Kremlin|G7|G20|APEC|WHO|IMF)\b")
+VN_HINTS = re.compile(r"\b(Việt Nam|Tổng Bí thư|Thủ tướng Phạm|Chủ tịch nước|Quốc hội|Chính phủ|Bộ Chính trị|"
+                      r"Hà Nội|Thành phố Hồ Chí Minh|TP\.? ?HCM|tỉnh|thành phố|Bộ trưởng Bộ)\b")
+
+
+def fmt_time(ts: float | None) -> str:
+    if not ts:
+        return ""
+    t = datetime.fromtimestamp(ts, TZ)
+    return f"{t.hour} giờ {t.minute:02d} ngày {t.day} tháng {t.month}"
+
+
+def guess_section(it: Item) -> str:
+    if it.section:
+        return it.section
+    text = f"{it.title} {it.summary}"
+    return "world" if WORLD_HINTS.search(text) and not VN_HINTS.search(it.title) else "vn"
+
+
+# ---------------------------------------------------------------- gom nhóm cùng sự kiện
+
+_STOP = set("và của các những là có được cho với tại trong về từ đã đang sẽ này khi theo đến ra lên một hai ba "
+            "người năm ngày tháng sau trước nhiều không vào cùng để như do nhưng thì".split())
+
+
+def _words(title: str) -> set[str]:
+    return {w for w in re.findall(r"\w+", title.lower()) if w not in _STOP and len(w) > 1}
+
+
+def _bigrams(title: str) -> set[str]:
+    w = [x for x in re.findall(r"\w+", title.lower())]
+    return {f"{a} {b}" for a, b in zip(w, w[1:])}
+
+
+def same_event(a: Item, b: Item) -> bool:
+    wa, wb = _words(a.title), _words(b.title)
+    if not wa or not wb:
+        return False
+    overlap = len(wa & wb) / min(len(wa), len(wb))
+    return overlap >= 0.5 or len(_bigrams(a.title) & _bigrams(b.title)) >= 3
+
+
+def cluster(items: list[Item]) -> list[list[Item]]:
+    groups: list[list[Item]] = []
+    for it in sorted(items, key=lambda x: -x.weight):
+        for g in groups:
+            if any(same_event(it, other) for other in g[:4]):
+                g.append(it)
+                break
+        else:
+            groups.append([it])
+    return groups
+
+
+def group_score(g: list[Item]) -> float:
+    sources = {it.source for it in g}
+    return max(it.weight for it in g) * 2 + len(sources) * 1.5 + min(len(g), 6) * 0.2
+
+
+# ---------------------------------------------------------------- Claude
 
 def _obj(props: dict, required: list[str] | None = None) -> dict:
     return {"type": "object", "properties": props, "required": required or list(props),
@@ -27,8 +99,10 @@ def _obj(props: dict, required: list[str] | None = None) -> dict:
 
 
 SELECT_SCHEMA = _obj({
-    "stories": {"type": "array", "items": _obj({
+    "events": {"type": "array", "items": _obj({
+        "section": {"type": "string", "enum": ["vn", "world"]},
         "item_ids": {"type": "array", "items": {"type": "string"}},
+        "major": {"type": "boolean"},
         "reason": {"type": "string"},
     })},
 })
@@ -37,18 +111,20 @@ WRITE_SCHEMA = _obj({
     "title": {"type": "string"},
     "description": {"type": "string"},
     "stories": {"type": "array", "items": _obj({
+        "event_index": {"type": "integer"},
         "headline": {"type": "string"},
         "summary": {"type": "string"},
         "category": {"type": "string"},
-        "story_index": {"type": "integer"},
+        "experts": {"type": "array", "items": {"type": "string"}},
     })},
     "script": {"type": "string"},
 })
 
 SYSTEM = (
-    f"Bạn là biên tập viên kiêm người dẫn chương trình podcast tin tức tiếng Việt \"{PODCAST_NAME}\". "
-    "Bạn làm việc chính xác, trung thực với nguồn tin, văn phong trang trọng nhưng gần gũi, "
-    "đúng chuẩn báo chí Việt Nam. Không bịa thêm chi tiết, con số hay trích dẫn không có trong nguồn."
+    f"Bạn là biên tập viên kiêm người dẫn bản tin phát thanh tiếng Việt \"{PODCAST_NAME}\". "
+    "Bạn làm việc chính xác, trung thực với nguồn tin, đúng chuẩn báo chí Việt Nam. "
+    "Tuyệt đối không bịa chi tiết, con số, trích dẫn hay nhận định không có trong tài liệu được cung cấp.\n\n"
+    "Bạn luôn viết theo khung kịch bản sau của tòa soạn:\n\n" + TEMPLATE
 )
 
 
@@ -58,7 +134,7 @@ def _call(client, prompt: str, schema: dict, max_tokens: int) -> dict:
         max_tokens=max_tokens,
         system=SYSTEM,
         thinking={"type": "adaptive"},
-        output_config={"effort": "medium", "format": {"type": "json_schema", "schema": schema}},
+        output_config={"effort": "high", "format": {"type": "json_schema", "schema": schema}},
         betas=["server-side-fallback-2026-07-01"],
         fallbacks="default",
         messages=[{"role": "user", "content": prompt}],
@@ -72,106 +148,163 @@ def _call(client, prompt: str, schema: dict, max_tokens: int) -> dict:
     return json.loads(text)
 
 
-def _select(client, items: list[Item], date_str: str) -> list[list[Item]]:
+def _select(client, items: list[Item], date_str: str) -> list[dict]:
     by_id = {it.id: it for it in items}
-    lines = [f"{it.id} | {it.source} | {it.title} | {it.summary[:200]}" for it in items]
+    hint = {"vn": "TN", "world": "TG", None: "?"}
+    lines = [f"{it.id} | {hint[it.section]} | {it.source} | {fmt_time(it.published) or '-'} | {it.title} | "
+             f"{it.summary[:220]}" for it in items]
     prompt = (
-        f"Hôm nay là {date_str}. Dưới đây là danh sách tin trong ~24 giờ qua từ các báo Việt Nam "
-        "(định dạng: id | nguồn | tiêu đề | sapo).\n\n"
+        f"Hôm nay là {date_str}. Dưới đây là các tin trong khoảng 24 giờ qua từ các báo Việt Nam "
+        "(định dạng: id | chuyên mục gợi ý TN=trong nước, TG=thế giới, ?=chưa rõ | nguồn | giờ đăng | tiêu đề | sapo).\n\n"
         + "\n".join(lines)
-        + f"\n\nHãy chọn {NUM_STORIES} sự kiện QUAN TRỌNG NHẤT cho bản tin buổi sáng. Tiêu chí: "
-        "ưu tiên chủ trương, chính sách, hoạt động của Đảng, Nhà nước, Quốc hội, Chính phủ; kinh tế vĩ mô; "
-        "đối ngoại và thời sự quốc tế lớn; các sự việc ảnh hưởng rộng tới đời sống người dân "
-        "(thiên tai, an toàn, giá cả, giáo dục, y tế). Ưu tiên sự kiện được nhiều báo đưa tin và tin từ "
-        "báo chính luận (Nhân Dân, Báo Chính phủ, QĐND, CAND, TTXVN). Tránh tin giật gân, giải trí, "
-        "quảng cáo. Nhóm các bài cùng nói về một sự kiện vào cùng một mục (item_ids). "
-        "Sắp xếp theo mức độ quan trọng giảm dần. Mục tiêu đa dạng lĩnh vực."
+        + f"\n\nTheo bước 1–2 của quy trình biên tập, hãy chọn {NUM_VN} sự kiện cho mục \"Tin nóng / chính trị – "
+        f"xã hội\" (section=vn) và {NUM_WORLD} sự kiện cho mục \"Chính trị thế giới\" (section=world).\n"
+        "- Xếp hạng theo mức độ quan trọng và tác động. Ưu tiên chủ trương, chính sách, hoạt động của lãnh đạo "
+        "Đảng, Nhà nước, Quốc hội, Chính phủ; kinh tế vĩ mô; sự việc ảnh hưởng rộng tới người dân; với thế giới: "
+        "quan hệ quốc tế, xung đột, bầu cử, quyết sách của các nước lớn và tổ chức quốc tế, nhất là điều tác động tới "
+        "khu vực và Việt Nam.\n"
+        "- Mỗi sự kiện chỉ chọn MỘT lần; gộp mọi bài cùng nói về sự kiện đó vào item_ids (đối chiếu nhiều nguồn). "
+        "Không chọn hai sự kiện gần như trùng nội dung (ví dụ nhiều hoạt động của cùng một lễ kỷ niệm: gộp làm một).\n"
+        "- Tránh tin giải trí, giật gân, quảng cáo, tin địa phương nhỏ.\n"
+        "- Đánh dấu major=true cho 1–2 tin lớn nhất mỗi mục.\n"
+        "- Trả về các sự kiện mục vn trước, rồi mục world, mỗi mục theo thứ tự quan trọng giảm dần."
     )
     data = _call(client, prompt, SELECT_SCHEMA, 16000)
-    groups = []
-    for s in data["stories"]:
-        group = [by_id[i] for i in s["item_ids"] if i in by_id]
-        if group:
-            groups.append(group)
-    return groups[:NUM_STORIES]
+    out = {"vn": [], "world": []}
+    for ev in data["events"]:
+        group = [by_id[i] for i in ev["item_ids"] if i in by_id]
+        if group and ev["section"] in out:
+            out[ev["section"]].append({"section": ev["section"], "major": ev["major"], "items": group})
+    return out["vn"][:NUM_VN] + out["world"][:NUM_WORLD]
 
 
-def _write(client, groups: list[list[Item]], date_str: str) -> dict:
+def _write(client, events: list[dict], date_str: str) -> dict:
     blocks = []
-    for n, group in enumerate(groups):
-        parts = [f"### Sự kiện {n}"]
-        for it in group[:3]:
-            parts.append(f"[{it.source}] {it.title}\n{it.body or it.summary}")
+    for n, ev in enumerate(events):
+        head = (f"### Sự kiện {n} — mục {'Tin nóng / chính trị – xã hội' if ev['section'] == 'vn' else 'Chính trị thế giới'}"
+                f" — {'TIN LỚN' if ev['major'] else 'tin vừa'}")
+        parts = [head]
+        for it in ev["items"][:4]:
+            parts.append(f"[Nguồn: {it.spoken} — đăng {fmt_time(it.published) or 'không rõ giờ'}]\n"
+                         f"Tiêu đề: {it.title}\n{it.body or it.summary}")
         blocks.append("\n\n".join(parts))
-    words = TARGET_MINUTES * 150
     prompt = (
-        f"Hôm nay là {date_str}. Dưới đây là nội dung các sự kiện đã chọn cho bản tin sáng nay.\n\n"
+        f"Hôm nay là {date_str}. Đây là tài liệu các sự kiện đã chọn (đã xếp theo mục và mức độ quan trọng):\n\n"
         + "\n\n".join(blocks)
-        + "\n\nHãy viết:\n"
-        "1. title: tiêu đề tập podcast (ngắn, nêu 1-2 tin nổi bật nhất).\n"
-        "2. description: mô tả tập 2-3 câu.\n"
-        "3. stories: với mỗi sự kiện (giữ đúng thứ tự, story_index = số thứ tự sự kiện), viết headline "
-        "ngắn gọn, summary 2-4 câu chính xác theo nguồn, category (Thời sự, Chính trị, Kinh tế, Thế giới, "
-        "Xã hội, Pháp luật, Giáo dục, Y tế, Khoa học - Công nghệ, Thể thao, Văn hóa...).\n"
-        f"4. script: kịch bản đọc liền mạch cho MỘT người dẫn, dài khoảng {words} từ (~{TARGET_MINUTES} phút). "
-        f"Mở đầu chào buổi sáng, giới thiệu chương trình \"{PODCAST_NAME}\" và ngày {date_str}, điểm qua các "
-        "tin chính; sau đó lần lượt từng tin với câu chuyển ý tự nhiên, nêu nguồn báo; kết thúc bằng lời chào. "
-        "Viết để ĐỌC THÀNH TIẾNG: câu ngắn vừa phải, không dùng ký hiệu, gạch đầu dòng, markdown, emoji, "
-        "URL hay chữ viết tắt khó đọc (viết đầy đủ khi cần, ví dụ 'Tổng Bí thư', 'phần trăm', 'tỷ đồng'); "
-        "viết số theo cách đọc tự nhiên. Mỗi tin là một đoạn, các đoạn cách nhau bằng một dòng trống."
+        + "\n\nHãy viết bản tin theo đúng khung kịch bản của tòa soạn, gồm:\n"
+        "1. title: tiêu đề tập (nêu 1–2 tin nổi bật nhất).\n"
+        "2. description: mô tả tập 2–3 câu.\n"
+        "3. stories: mỗi sự kiện một mục, đúng thứ tự trên (event_index = số thứ tự sự kiện): headline (một câu "
+        "nêu thẳng sự kiện), summary (2–4 câu theo mô hình tháp ngược), category (Chính trị, Kinh tế, Xã hội, "
+        "Pháp luật, Thế giới…), experts (các nhận định chuyên gia CÓ TRONG tài liệu, dạng \"Tên, chức danh, đơn vị "
+        "— nhận định — theo báo …\"; để trống nếu không có).\n"
+        f"4. script: toàn văn lời đọc cho MỘT người dẫn, dài 1.500–1.800 chữ (9–10 phút), theo bố cục: "
+        f"[MỞ ĐẦU] chào, giới thiệu bản tin \"{PODCAST_NAME}\" {date_str}, điểm 4–5 tin chính → [TIN NÓNG / CHÍNH TRỊ – "
+        "XÃ HỘI] → câu chuyển mục → [CHÍNH TRỊ THẾ GIỚI] → [KẾT] tóm tắt, lời hẹn; chỉ nêu lịch sự kiện ngày mai nếu "
+        "tài liệu có nhắc tới.\n"
+        "   Mỗi tin: lead tháp ngược (ai, cái gì, khi nào, ở đâu, vì sao, như thế nào) → chi tiết (số liệu làm tròn, "
+        "trích dẫn ngắn, bối cảnh) → nguồn (\"Theo [tên báo], [giờ đăng]\"; nếu nhiều báo cùng đưa thì nêu) → góc nhìn "
+        "chuyên gia (CHỈ khi tài liệu có, kèm tên, chức danh, đơn vị, tên báo; không có thì bỏ hẳn, không nói "
+        "'chưa có chuyên gia') → đánh giá ngắn: điểm cần theo dõi, tác động (với tin thế giới: tác động tới khu vực "
+        "và Việt Nam), chỉ dựa trên dữ kiện trong tài liệu → câu chuyển tin đa dạng, tự nhiên. Tin lớn 90–120 giây "
+        "(khoảng 230–300 chữ), tin vừa khoảng 60 giây (khoảng 150 chữ).\n"
+        "   Phân biệt rõ sự kiện với nhận định. Kiểm tra số liệu, tên riêng, chức danh khớp với tài liệu.\n"
+        "   Viết để NGHE: câu ngắn 15–20 từ, thể chủ động, không ký hiệu, không gạch đầu dòng, không markdown, "
+        "không ghi các nhãn như [MỞ ĐẦU], Lead, Tiêu đề; không đọc chú thích ảnh hay nhãn [Ảnh]/[Video]; "
+        "viết đầy đủ từ viết tắt (Thành phố Hồ Chí Minh, Ủy ban nhân dân, phần trăm, tỷ đồng); viết ngày tháng dạng "
+        "'ngày 19 tháng 12'. Mỗi tin một đoạn, các đoạn cách nhau một dòng trống."
     )
     return _call(client, prompt, WRITE_SCHEMA, 32000)
 
 
 # ---------------------------------------------------------------- dự phòng không dùng LLM
 
-def _tokens(title: str) -> set[str]:
-    words = re.findall(r"\w+", title.lower())
-    return {" ".join(words[i:i + 2]) for i in range(len(words) - 1)}
+TRANSITIONS = [
+    "Tiếp theo chương trình là một thông tin đáng chú ý khác.",
+    "Xin chuyển sang một thông tin khác.",
+    "Cũng trong ngày, một sự kiện khác được dư luận quan tâm.",
+    "Tiếp theo là một tin đáng chú ý.",
+]
+
+
+def _story_text(ev: dict, major: bool) -> tuple[str, str]:
+    """Trả về (lời dẫn tin, tóm tắt) từ bài đại diện, theo tháp ngược: tiêu đề → lead → nguồn."""
+    main = ev["items"][0]
+    sapo = first_sentences(clean(main.summary), 70)
+    body_sents = [x for x in sentences(clean(main.body)) if x[:40] not in sapo]
+    extra = first_sentences(" ".join(body_sents), 70 if major else 30 if not sapo else 0)
+    lead = " ".join(x for x in (sapo, extra) if x) or first_sentences(clean(main.body), 70)
+    when = fmt_time(main.published)
+    others = []
+    for it in ev["items"][1:]:
+        if it.spoken not in others and it.spoken != main.spoken:
+            others.append(it.spoken)
+    src = f"Theo {main.spoken}" + (f", đăng lúc {when}." if when else ".")
+    if others:
+        src += f" Thông tin này cũng được {', '.join(others[:2])} đưa tin."
+    headline = main.title.rstrip(".") + "."
+    return f"{headline} {lead} {src}".strip(), lead
 
 
 def _fallback(items: list[Item], date_str: str) -> dict:
-    counts = Counter(t for it in items for t in _tokens(it.title))
-    def score(it: Item) -> float:
-        toks = _tokens(it.title)
-        cover = sum(counts[t] - 1 for t in toks) / (len(toks) or 1)
-        return it.weight * 2 + cover
-    chosen: list[Item] = []
-    used: list[set[str]] = []
-    for it in sorted(items, key=score, reverse=True):
-        toks = _tokens(it.title)
-        if any(len(toks & u) >= 3 for u in used):  # trùng sự kiện đã chọn
-            continue
-        used.append(toks)
-        chosen.append(it)
-        if len(chosen) >= NUM_STORIES:
-            break
-    fetch_bodies(chosen)
-    stories, paras = [], []
-    for it in chosen:
-        text = it.summary or it.body[:400]
-        stories.append({"headline": it.title, "summary": text, "category": "Tin tức",
-                        "sources": [{"name": it.source, "url": it.link}]})
-        paras.append(f"Theo báo {it.source}: {it.title}. {text}")
-    script = (f"Chào buổi sáng. Đây là chương trình {PODCAST_NAME}, ngày {date_str}.\n\n"
-              + "\n\n".join(paras)
-              + f"\n\nCảm ơn bạn đã lắng nghe {PODCAST_NAME}. Hẹn gặp lại vào sáng mai.")
-    return {"title": chosen[0].title if chosen else f"Bản tin {date_str}",
-            "description": "Bản tin tổng hợp tự động.", "stories": stories, "script": script}
+    for it in items:
+        it.section = guess_section(it)
+    events = []
+    for section, n in (("vn", NUM_VN), ("world", NUM_WORLD)):
+        groups = cluster([it for it in items if it.section == section])
+        groups.sort(key=group_score, reverse=True)
+        for i, g in enumerate(groups[:n]):
+            g.sort(key=lambda x: -x.weight)
+            events.append({"section": section, "major": i < 2, "items": g})
+    fetch_bodies([ev["items"][0] for ev in events])
+
+    stories, vn_paras, world_paras = [], [], []
+    for ev in events:
+        paras = vn_paras if ev["section"] == "vn" else world_paras
+        text, summary = _story_text(ev, ev["major"])
+        if paras:
+            text = TRANSITIONS[len(paras) % len(TRANSITIONS)] + " " + text
+        paras.append(text)
+        stories.append({"headline": ev["items"][0].title, "summary": summary,
+                        "category": SECTION_LABEL[ev["section"]], "section": ev["section"], "experts": [],
+                        "sources": _sources(ev["items"])})
+    highlights = "; ".join(s["headline"].rstrip(".") for s in stories[:2] + stories[NUM_VN:NUM_VN + 2])
+    parts = [f"Xin chào quý vị, đây là bản tin {PODCAST_NAME}, {date_str}. Hôm nay có các tin đáng chú ý: {highlights}."]
+    if vn_paras:
+        parts.append("Trước hết là các tin thời sự, chính trị và xã hội trong nước.")
+        parts += vn_paras
+    if world_paras:
+        parts.append("Quý vị vừa theo dõi các tin trong nước. Sau đây là các tin chính trị thế giới.")
+        parts += world_paras
+    parts.append(f"Đó là những tin chính trong ngày. Cảm ơn quý vị đã theo dõi {PODCAST_NAME}, "
+                 "hẹn gặp lại trong bản tin tiếp theo.")
+    return {"title": stories[0]["headline"] if stories else f"Bản tin {date_str}",
+            "description": "Bản tin tổng hợp tự động các tin trong nước và thế giới.",
+            "stories": stories, "script": "\n\n".join(parts)}
+
+
+def _sources(group: list[Item]) -> list[dict]:
+    seen, out = set(), []
+    for it in group:
+        if it.link not in seen:
+            seen.add(it.link)
+            out.append({"name": it.source, "url": it.link})
+    return out[:4]
 
 
 def build_episode(items: list[Item], date_str: str) -> dict:
     if not os.environ.get("ANTHROPIC_API_KEY"):
-        log.warning("Không có ANTHROPIC_API_KEY: dùng chế độ dự phòng")
+        log.warning("Không có ANTHROPIC_API_KEY: dùng chế độ dự phòng (không có Claude viết kịch bản)")
         return _fallback(items, date_str)
     import anthropic
     client = anthropic.Anthropic()
-    groups = _select(client, items, date_str)
-    log.info("Đã chọn %d sự kiện", len(groups))
-    fetch_bodies([it for g in groups for it in g[:3]])
-    ep = _write(client, groups, date_str)
+    events = _select(client, items, date_str)
+    log.info("Đã chọn %d sự kiện", len(events))
+    fetch_bodies([it for ev in events for it in ev["items"][:4]])
+    ep = _write(client, events, date_str)
     for s in ep["stories"]:
-        idx = s.pop("story_index", None)
-        group = groups[idx] if isinstance(idx, int) and 0 <= idx < len(groups) else []
-        s["sources"] = [{"name": it.source, "url": it.link} for it in group]
+        idx = s.pop("event_index", None)
+        ev = events[idx] if isinstance(idx, int) and 0 <= idx < len(events) else None
+        s["section"] = ev["section"] if ev else "vn"
+        s["sources"] = _sources(ev["items"]) if ev else []
     return ep

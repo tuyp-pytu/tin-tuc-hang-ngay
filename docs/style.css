@@ -39,6 +39,11 @@ audio { width: 100%; margin: 12px 0 6px; }
 .stories { padding-left: 20px; margin: 0; }
 .stories li { margin-bottom: 12px; }
 .stories .cat { font-size: .75rem; color: var(--red); font-weight: 600; }
+.stories li.section {
+  list-style: none; margin: 16px 0 8px -20px; font-weight: 700; color: var(--red);
+  border-bottom: 1px solid var(--line); padding-bottom: 4px;
+}
+.stories .experts { font-size: .88rem; color: var(--muted); margin-top: 4px; font-style: italic; }
 .stories .src a { font-size: .8rem; color: var(--muted); margin-right: 8px; }
 .script { white-space: pre-wrap; margin-top: 10px; color: var(--muted); }
 details summary { cursor: pointer; margin-top: 12px; font-weight: 600; }

@@ -1,5 +1,5 @@
 // Service worker: giữ giao diện chạy được khi mất mạng, luôn lấy danh sách tập mới nhất khi có mạng.
-const CACHE = "tin-sang-v1";
+const CACHE = "tin-sang-v2";
 const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {

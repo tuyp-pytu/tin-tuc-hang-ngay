@@ -14,6 +14,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import editor, fetch, publish, tts
+from .textclean import clean_markup, for_speech
 
 TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 WEEKDAYS = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"]
@@ -35,6 +36,7 @@ def main() -> int:
         return 1
 
     ep = editor.build_episode(items, date_vi)
+    ep["script"] = clean_markup(ep["script"])
     work = Path("work")
     work.mkdir(exist_ok=True)
     (work / f"{date_iso}.json").write_text(json.dumps(ep, ensure_ascii=False, indent=2), "utf-8")
@@ -45,7 +47,7 @@ def main() -> int:
 
     rel = f"audio/{date_iso}.mp3"
     mp3 = publish.DOCS / rel
-    voice = tts.synthesize(ep["script"], mp3)
+    voice = tts.synthesize(for_speech(ep["script"]), mp3)
     publish.add({
         "date": date_iso,
         "date_label": date_vi,

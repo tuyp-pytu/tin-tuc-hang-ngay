@@ -50,8 +50,8 @@ jobs:
           # ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           # ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
           # ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
-          TARGET_MINUTES: ${{ vars.TARGET_MINUTES || '8' }}
-          NUM_STORIES: ${{ vars.NUM_STORIES || '8' }}
+          NUM_VN: ${{ vars.NUM_VN || '5' }}
+          NUM_WORLD: ${{ vars.NUM_WORLD || '4' }}
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
