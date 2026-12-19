@@ -89,7 +89,8 @@ jobs:
 
   deploy:
     needs: [build, build-site-only]
-    if: ${{ always() && (needs.build.result == 'success' || needs.build-site-only.result == 'success') }}
+    # GitHub Pages chỉ cho phép triển khai từ nhánh main
+    if: ${{ always() && github.ref == 'refs/heads/main' && (needs.build.result == 'success' || needs.build-site-only.result == 'success') }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
