@@ -46,6 +46,10 @@ def _tts(text: str, prev: str, nxt: str) -> bytes:
         if r.status_code == 200:
             return r.content
         log.warning("ElevenLabs HTTP %s: %s", r.status_code, r.text[:300])
+        if r.status_code in (401, 403):
+            raise RuntimeError(
+                "Khoá ElevenLabs bị từ chối. Vào elevenlabs.io → Developers → API Keys, bật quyền "
+                "'Text to Speech' cho khoá (hoặc tạo khoá mới), rồi cập nhật secret ELEVENLABS_API_KEY.")
         if r.status_code in (429, 500, 502, 503, 504):
             time.sleep(10 * (attempt + 1))
             continue
