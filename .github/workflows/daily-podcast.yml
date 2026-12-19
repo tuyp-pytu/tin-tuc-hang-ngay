@@ -6,12 +6,12 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Chỉ viết kịch bản, không đọc giọng nói / không đăng"
+        description: "Chỉ viết kịch bản, không đọc giọng nói (vẫn triển khai lại trang web)"
         type: boolean
         default: false
   push:
     branches: [main]
-    paths: ["docs/**"]
+    paths: ["docs/**", ".github/workflows/**"]
 
 permissions:
   contents: write
@@ -74,7 +74,6 @@ jobs:
           git push
 
       - uses: actions/upload-pages-artifact@v3
-        if: ${{ inputs.dry_run != true }}
         with:
           path: docs
 
@@ -90,7 +89,7 @@ jobs:
 
   deploy:
     needs: [build, build-site-only]
-    if: ${{ always() && (needs.build.result == 'success' || needs.build-site-only.result == 'success') && inputs.dry_run != true }}
+    if: ${{ always() && (needs.build.result == 'success' || needs.build-site-only.result == 'success') }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
