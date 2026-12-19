@@ -1,0 +1,16 @@
+{
+  "name": "Tin tức hằng ngày",
+  "short_name": "Tin sáng",
+  "description": "Podcast bản tin tổng hợp mỗi sáng từ các báo Việt Nam",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf7f1",
+  "theme_color": "#a3201b",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

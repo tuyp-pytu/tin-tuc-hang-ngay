@@ -1,0 +1,100 @@
+name: Podcast tin tức hằng ngày
+
+on:
+  schedule:
+    - cron: "0 2 * * *"   # 02:00 UTC = 9:00 sáng giờ Việt Nam
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Chỉ viết kịch bản, không đọc giọng nói / không đăng"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["docs/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: podcast
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Cài thư viện
+        run: |
+          sudo apt-get install -y ffmpeg >/dev/null || true
+          pip install -r requirements.txt
+
+      - name: Gom tin, viết kịch bản, đọc giọng nói
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
+          TARGET_MINUTES: ${{ vars.TARGET_MINUTES || '8' }}
+          NUM_STORIES: ${{ vars.NUM_STORIES || '8' }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python -m podcast.main --dry-run
+          else
+            python -m podcast.main
+          fi
+
+      - name: Lưu kịch bản (artifact)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kich-ban
+          path: work/
+          if-no-files-found: ignore
+
+      - name: Commit tập mới
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "podcast-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          git commit -m "Tập podcast $(TZ=Asia/Ho_Chi_Minh date +%F)" || exit 0
+          git push
+
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ inputs.dry_run != true }}
+        with:
+          path: docs
+
+  build-site-only:
+    # Khi sửa giao diện trong docs/ thì chỉ cần triển khai lại trang
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: [build, build-site-only]
+    if: ${{ always() && (needs.build.result == 'success' || needs.build-site-only.result == 'success') && inputs.dry_run != true }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

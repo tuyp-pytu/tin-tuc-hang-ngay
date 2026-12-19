@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tin tức hằng ngày</title>
+  <meta name="description" content="Podcast bản tin tổng hợp mỗi sáng từ các báo Việt Nam">
+  <meta name="theme-color" content="#a3201b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tin sáng">
+  <link rel="alternate" type="application/rss+xml" title="Tin tức hằng ngày" href="feed.xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon-192.png" alt="" width="40" height="40">
+      <div>
+        <h1>Tin tức hằng ngày</h1>
+        <p>Bản tin sáng tổng hợp từ các báo Việt Nam · cập nhật 9 giờ mỗi ngày</p>
+      </div>
+    </div>
+    <button id="install" class="btn ghost" hidden>Cài ứng dụng</button>
+  </header>
+
+  <div id="ios-hint" class="hint" hidden>
+    Để cài trên iPhone: bấm nút <b>Chia sẻ</b> rồi chọn <b>Thêm vào MH chính</b>.
+    <button class="x" aria-label="Đóng">×</button>
+  </div>
+
+  <main>
+    <section id="now" class="card now" hidden>
+      <p class="eyebrow" id="now-date"></p>
+      <h2 id="now-title"></h2>
+      <p id="now-desc" class="muted"></p>
+      <audio id="audio" controls preload="metadata"></audio>
+      <div class="controls">
+        <button class="btn" data-skip="-15">⟲ 15 giây</button>
+        <button class="btn" id="speed">Tốc độ 1×</button>
+        <button class="btn" data-skip="30">30 giây ⟳</button>
+        <a class="btn ghost" id="download" download>Tải về</a>
+      </div>
+      <h3>Các tin trong tập</h3>
+      <ol id="stories" class="stories"></ol>
+      <details>
+        <summary>Xem toàn bộ kịch bản</summary>
+        <div id="script" class="script"></div>
+      </details>
+    </section>
+
+    <section class="card">
+      <h3>Các tập gần đây</h3>
+      <ul id="list" class="list"><li class="muted">Đang tải…</li></ul>
+      <p class="muted small">Nghe bằng ứng dụng podcast: thêm nguồn RSS
+        <a id="feed-link" href="feed.xml">feed.xml</a></p>
+    </section>
+  </main>
+
+  <footer class="muted small">Nội dung được tổng hợp và đọc tự động bằng AI từ các báo; vui lòng xem bài gốc để có thông tin đầy đủ.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
