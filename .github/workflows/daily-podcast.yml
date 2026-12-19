@@ -46,6 +46,8 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
+          TTS_PROVIDER: ${{ vars.TTS_PROVIDER || 'auto' }}
+          EDGE_VOICE: ${{ vars.EDGE_VOICE }}
           TARGET_MINUTES: ${{ vars.TARGET_MINUTES || '8' }}
           NUM_STORIES: ${{ vars.NUM_STORIES || '8' }}
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/

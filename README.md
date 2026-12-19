@@ -23,6 +23,8 @@ Mỗi sáng **9:00 (giờ Việt Nam)**, GitHub Actions sẽ:
      |---|---|---|
      | `ELEVENLABS_VOICE_ID` | `JBFqnCBsd6RMkjVDRZzb` | Giọng đọc — nên chọn một giọng tiếng Việt trong Voice Library |
      | `ELEVENLABS_MODEL_ID` | `eleven_v3` | Có thể dùng `eleven_flash_v2_5` để rẻ hơn |
+     | `TTS_PROVIDER` | `auto` | `auto`: dùng ElevenLabs, lỗi thì tự chuyển sang Edge TTS miễn phí; `edge`: chỉ dùng Edge TTS; `elevenlabs`: chỉ ElevenLabs |
+     | `EDGE_VOICE` | `vi-VN-HoaiMyNeural` | Giọng Edge TTS: `vi-VN-HoaiMyNeural` (nữ) hoặc `vi-VN-NamMinhNeural` (nam) |
      | `TARGET_MINUTES` | `8` | Độ dài mong muốn (phút) |
      | `NUM_STORIES` | `8` | Số tin mỗi tập |
 4. **Actions → Podcast tin tức hằng ngày → Run workflow** để chạy thử ngay

@@ -45,7 +45,7 @@ def main() -> int:
 
     rel = f"audio/{date_iso}.mp3"
     mp3 = publish.DOCS / rel
-    tts.synthesize(ep["script"], mp3)
+    voice = tts.synthesize(ep["script"], mp3)
     publish.add({
         "date": date_iso,
         "date_label": date_vi,
@@ -57,6 +57,7 @@ def main() -> int:
         "audio": rel,
         "bytes": mp3.stat().st_size,
         "duration": tts.duration_seconds(mp3),
+        "voice": voice,
     })
     logging.info("Đã đăng tập %s", date_iso)
     return 0

@@ -48,7 +48,7 @@ def _tts(text: str, prev: str, nxt: str) -> bytes:
         log.warning("ElevenLabs HTTP %s: %s", r.status_code, r.text[:300])
         if r.status_code in (401, 403):
             raise RuntimeError(
-                "Khoá ElevenLabs bị từ chối. Vào elevenlabs.io → Developers → API Keys, bật quyền "
+                "Khoá ElevenLabs bị từ chối. Mở https://elevenlabs.io/app/settings/api-keys, bật quyền "
                 "'Text to Speech' cho khoá (hoặc tạo khoá mới), rồi cập nhật secret ELEVENLABS_API_KEY.")
         if r.status_code in (429, 500, 502, 503, 504):
             time.sleep(10 * (attempt + 1))
@@ -58,7 +58,44 @@ def _tts(text: str, prev: str, nxt: str) -> bytes:
     raise RuntimeError("ElevenLabs thất bại sau nhiều lần thử")
 
 
-def synthesize(script: str, out: Path) -> None:
+PROVIDER = (os.environ.get("TTS_PROVIDER") or "auto").lower()  # auto | elevenlabs | edge
+EDGE_VOICE = os.environ.get("EDGE_VOICE") or "vi-VN-HoaiMyNeural"  # hoặc vi-VN-NamMinhNeural (giọng nam)
+EDGE_RATE = os.environ.get("EDGE_RATE") or "+0%"
+
+
+def synthesize(script: str, out: Path) -> str:
+    """Đọc kịch bản. Trả về tên dịch vụ đã dùng."""
+    use_eleven = PROVIDER == "elevenlabs" or (PROVIDER == "auto" and os.environ.get("ELEVENLABS_API_KEY"))
+    if use_eleven:
+        try:
+            _synthesize_elevenlabs(script, out)
+            return "ElevenLabs"
+        except Exception as e:  # noqa: BLE001
+            if PROVIDER == "elevenlabs":
+                raise
+            log.error("ElevenLabs lỗi (%s) - chuyển sang giọng Microsoft Edge miễn phí", e)
+    _synthesize_edge(script, out)
+    return "Microsoft Edge TTS"
+
+
+def _synthesize_edge(script: str, out: Path) -> None:
+    import asyncio
+    import edge_tts
+
+    log.info("Đọc %d ký tự bằng Edge TTS (giọng %s)", len(script), EDGE_VOICE)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    text = re.sub(r"\n\s*\n", "\n", script)
+    for attempt in range(3):
+        try:
+            asyncio.run(edge_tts.Communicate(text, EDGE_VOICE, rate=EDGE_RATE).save(str(out)))
+            return
+        except Exception as e:  # noqa: BLE001
+            log.warning("Edge TTS lỗi lần %d: %s", attempt + 1, e)
+            time.sleep(10 * (attempt + 1))
+    raise RuntimeError("Edge TTS thất bại sau nhiều lần thử")
+
+
+def _synthesize_elevenlabs(script: str, out: Path) -> None:
     chunks = split_text(script)
     log.info("Đọc %d ký tự trong %d đoạn (giọng %s, model %s)", len(script), len(chunks), VOICE_ID, MODEL_ID)
     with tempfile.TemporaryDirectory() as tmp:
