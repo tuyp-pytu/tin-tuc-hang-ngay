@@ -10,7 +10,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: [main]
+    branches: [main, claude/focused-meitner-y6ulwf]
     paths: ["docs/**", ".github/workflows/**"]
 
 permissions:
@@ -96,8 +96,8 @@ jobs:
 
   deploy:
     needs: [build, build-site-only]
-    # GitHub Pages chỉ cho phép triển khai từ nhánh main
-    if: ${{ always() && github.ref == 'refs/heads/main' && (needs.build.result == 'success' || needs.build-site-only.result == 'success') }}
+    # GitHub Pages chỉ cho phép triển khai từ nhánh mặc định của repo
+    if: ${{ always() && github.ref_name == github.event.repository.default_branch && (needs.build.result == 'success' || needs.build-site-only.result == 'success') }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
