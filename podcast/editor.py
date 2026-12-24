@@ -1,6 +1,7 @@
 """Biên tập: chọn tin, viết tóm tắt và kịch bản theo khung `khung_kich_ban.md`.
 
-- Có ANTHROPIC_API_KEY: Claude chọn tin, đối chiếu nguồn và viết kịch bản theo khung.
+- Có GEMINI_API_KEY (Google Gemini) hoặc ANTHROPIC_API_KEY (Claude): AI chọn tin, đối chiếu nguồn
+  và viết kịch bản theo khung. Chọn cụ thể bằng biến LLM_PROVIDER = gemini | claude.
 - Không có khoá: chế độ dự phòng, dựng kịch bản theo cùng bố cục từ lời dẫn của bài báo
   (không có phần góc nhìn chuyên gia / đánh giá vì không được tự tạo nhận định).
 """
@@ -19,7 +20,9 @@ from .textclean import clean, first_sentences, sentences
 
 log = logging.getLogger(__name__)
 
-MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
+MODEL = os.environ.get("CLAUDE_MODEL") or "claude-opus-5-5"
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL") or "gemini-flash-latest"
+LLM_PROVIDER = (os.environ.get("LLM_PROVIDER") or "auto").lower()  # auto | gemini | claude
 NUM_VN = int(os.environ.get("NUM_VN", "5"))
 NUM_WORLD = int(os.environ.get("NUM_WORLD", "4"))
 PODCAST_NAME = os.environ.get("PODCAST_NAME", "Tin tức hằng ngày")
@@ -129,6 +132,8 @@ SYSTEM = (
 
 
 def _call(client, prompt: str, schema: dict, max_tokens: int) -> dict:
+    if not hasattr(client, "beta"):  # Gemini
+        return _call_gemini(client, prompt, schema, max_tokens)
     with client.beta.messages.stream(
         model=MODEL,
         max_tokens=max_tokens,
@@ -146,6 +151,44 @@ def _call(client, prompt: str, schema: dict, max_tokens: int) -> dict:
         raise RuntimeError("Phản hồi bị cắt do max_tokens")
     text = next(b.text for b in msg.content if b.type == "text")
     return json.loads(text)
+
+
+def _call_gemini(client, prompt: str, schema: dict, max_tokens: int) -> dict:
+    from google.genai import types
+
+    cfg = types.GenerateContentConfig(
+        system_instruction=SYSTEM,
+        response_mime_type="application/json",
+        response_json_schema=schema,
+        max_output_tokens=max_tokens,
+    )
+    last = None
+    for attempt in range(3):
+        resp = client.models.generate_content(model=GEMINI_MODEL, contents=prompt, config=cfg)
+        try:
+            return json.loads(resp.text)
+        except (TypeError, ValueError) as e:  # bị chặn hoặc JSON hỏng: thử lại
+            last = e
+            reason = resp.candidates[0].finish_reason if resp.candidates else resp.prompt_feedback
+            log.warning("Gemini trả về không hợp lệ (lần %d, %s)", attempt + 1, reason)
+    raise RuntimeError(f"Gemini không trả về JSON hợp lệ: {last}")
+
+
+def _make_client():
+    """Chọn dịch vụ AI. Trả về (client, tên) hoặc (None, None) nếu không có khoá."""
+    has_gemini = bool(os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"))
+    has_claude = bool(os.environ.get("ANTHROPIC_API_KEY"))
+    use = LLM_PROVIDER
+    if use == "auto":
+        use = "gemini" if has_gemini else "claude" if has_claude else None
+    if use == "gemini" and has_gemini:
+        from google import genai
+        return genai.Client(api_key=os.environ.get("GEMINI_API_KEY") or os.environ["GOOGLE_API_KEY"]), \
+            f"Gemini ({GEMINI_MODEL})"
+    if use == "claude" and has_claude:
+        import anthropic
+        return anthropic.Anthropic(), f"Claude ({MODEL})"
+    return None, None
 
 
 def _select(client, items: list[Item], date_str: str) -> list[dict]:
@@ -293,11 +336,19 @@ def _sources(group: list[Item]) -> list[dict]:
 
 
 def build_episode(items: list[Item], date_str: str) -> dict:
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        log.warning("Không có ANTHROPIC_API_KEY: dùng chế độ dự phòng (không có Claude viết kịch bản)")
+    client, name = _make_client()
+    if client is None:
+        log.warning("Không có GEMINI_API_KEY / ANTHROPIC_API_KEY: dùng chế độ dự phòng (không có AI viết kịch bản)")
         return _fallback(items, date_str)
-    import anthropic
-    client = anthropic.Anthropic()
+    log.info("Biên tập bằng %s", name)
+    try:
+        return _edit_with_ai(client, items, date_str)
+    except Exception:  # noqa: BLE001 - AI lỗi thì vẫn phát bản tin dự phòng
+        log.exception("%s lỗi, chuyển sang chế độ dự phòng", name)
+        return _fallback(items, date_str)
+
+
+def _edit_with_ai(client, items: list[Item], date_str: str) -> dict:
     events = _select(client, items, date_str)
     log.info("Đã chọn %d sự kiện", len(events))
     fetch_bodies([it for ev in events for it in ev["items"][:4]])

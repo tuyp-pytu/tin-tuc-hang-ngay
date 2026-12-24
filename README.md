@@ -6,7 +6,7 @@ Mỗi sáng **9:00 (giờ Việt Nam)**, GitHub Actions sẽ:
    — Nhân Dân, Báo Chính phủ, QĐND, CAND, VietnamPlus (TTXVN), VTV — và các báo lớn: VnExpress, Tuổi Trẻ,
    Thanh Niên, Dân Trí. Sửa danh sách trong `podcast/sources.py`.
 2. **Chọn tin quan trọng** (ưu tiên báo chính luận và sự kiện nhiều báo cùng đưa), gộp các bài cùng sự kiện
-   để đối chiếu nguồn, tải nội dung bài, **viết tóm tắt và kịch bản** bằng Claude theo khung
+   để đối chiếu nguồn, tải nội dung bài, **viết tóm tắt và kịch bản** bằng AI (Google Gemini hoặc Claude) theo khung
    [`podcast/khung_kich_ban.md`](podcast/khung_kich_ban.md) (sửa file này để đổi cách viết).
    Văn bản được làm sạch: bỏ nhãn [Ảnh]/[Video], dòng ghi nguồn, chú thích ảnh; đọc đúng ngày tháng, viết tắt.
 3. **Đọc thành giọng nói** bằng Microsoft Edge TTS (miễn phí, không cần khoá). Có sẵn mã cho ElevenLabs
@@ -18,13 +18,18 @@ Mỗi sáng **9:00 (giờ Việt Nam)**, GitHub Actions sẽ:
 1. **Gộp nhánh này vào `main`** (lịch chạy tự động chỉ hoạt động trên nhánh mặc định).
 2. **Settings → Pages → Build and deployment → Source: chọn _GitHub Actions_.**
 3. **Settings → Secrets and variables → Actions**
-   - Secret `ANTHROPIC_API_KEY` — khoá Claude API để chọn tin và viết kịch bản.
-     Không có khoá này, app vẫn chạy ở *chế độ dự phòng*: xếp hạng tin theo độ phủ và đọc sapo bài báo.
+   - Secret `GEMINI_API_KEY` — khoá Google Gemini (lấy miễn phí tại https://aistudio.google.com/apikey),
+     **hoặc** `ANTHROPIC_API_KEY` — khoá Claude (https://console.anthropic.com). Có cả hai thì mặc định dùng Gemini;
+     đổi bằng biến `LLM_PROVIDER` = `claude`.
+     Không có khoá nào, app vẫn chạy ở *chế độ dự phòng*: gộp tin theo sự kiện và đọc lời dẫn bài báo.
+     Nếu AI lỗi, app cũng tự chuyển sang chế độ dự phòng để vẫn có bản tin.
    - Tab **Variables** (không bắt buộc):
      | Biến | Mặc định | Ý nghĩa |
      |---|---|---|
      | `TTS_PROVIDER` | `edge` | Dịch vụ giọng đọc. Dịch vụ khác lỗi thì tự quay về `edge` |
      | `EDGE_VOICE` | `vi-VN-HoaiMyNeural` | Giọng Edge TTS: `vi-VN-HoaiMyNeural` (nữ) hoặc `vi-VN-NamMinhNeural` (nam) |
+     | `LLM_PROVIDER` | `auto` | `gemini` hoặc `claude`; `auto` = dùng khoá nào có (ưu tiên Gemini) |
+     | `GEMINI_MODEL` | `gemini-flash-latest` | Ví dụ `gemini-pro-latest` để viết tốt hơn (tốn hạn mức hơn) |
      | `NUM_VN` | `5` | Số tin trong nước (mục Tin nóng / chính trị – xã hội) |
      | `NUM_WORLD` | `4` | Số tin chính trị thế giới |
 4. **Actions → Podcast tin tức hằng ngày → Run workflow** để chạy thử ngay
@@ -49,3 +54,5 @@ App nhớ vị trí đang nghe, có chỉnh tốc độ, tua 15/30 giây, điề
   và dùng khoá có quyền *Text to Speech*.
 - Chỉ giữ 30 tập gần nhất (`KEEP_EPISODES`) để kho không phình to.
 - Chạy tại máy: `pip install -r requirements.txt && python -m podcast.main --dry-run`.
+- Gói Gemini miễn phí có giới hạn số lần gọi mỗi ngày (app chỉ gọi 2 lần/ngày) và Google có thể dùng dữ liệu
+  gửi lên để cải thiện sản phẩm; nội dung ở đây là tin báo công khai nên không đáng ngại.

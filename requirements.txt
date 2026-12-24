@@ -4,3 +4,4 @@ requests>=2.32
 beautifulsoup4>=4.12
 pydantic>=2.7
 edge-tts>=7.0
+google-genai>=1.30

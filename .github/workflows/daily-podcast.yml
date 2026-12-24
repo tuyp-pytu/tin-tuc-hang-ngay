@@ -43,6 +43,9 @@ jobs:
       - name: Gom tin, viết kịch bản, đọc giọng nói
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'auto' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           # Giọng đọc: mặc định Microsoft Edge TTS (miễn phí, không cần khoá)
           TTS_PROVIDER: ${{ vars.TTS_PROVIDER || 'edge' }}
           EDGE_VOICE: ${{ vars.EDGE_VOICE }}
