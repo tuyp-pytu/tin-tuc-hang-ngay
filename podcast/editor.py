@@ -239,7 +239,7 @@ def _write(client, events: list[dict], date_str: str) -> dict:
         "nêu thẳng sự kiện), summary (2–4 câu theo mô hình tháp ngược), category (Chính trị, Kinh tế, Xã hội, "
         "Pháp luật, Thế giới…), experts (các nhận định chuyên gia CÓ TRONG tài liệu, dạng \"Tên, chức danh, đơn vị "
         "— nhận định — theo báo …\"; để trống nếu không có).\n"
-        f"4. script: toàn văn lời đọc cho MỘT người dẫn, dài 1.500–1.800 chữ (9–10 phút), theo bố cục: "
+        f"4. script: toàn văn lời đọc cho MỘT người dẫn, dài 1.400–1.700 chữ (9–10 phút; TUYỆT ĐỐI không vượt 1.800 chữ — tin vừa phải thật ngắn gọn), theo bố cục: "
         f"[MỞ ĐẦU] chào, giới thiệu bản tin \"{PODCAST_NAME}\" {date_str}, điểm 4–5 tin chính → [TIN NÓNG / CHÍNH TRỊ – "
         "XÃ HỘI] → câu chuyển mục → [CHÍNH TRỊ THẾ GIỚI] → [KẾT] tóm tắt, lời hẹn; chỉ nêu lịch sự kiện ngày mai nếu "
         "tài liệu có nhắc tới.\n"
