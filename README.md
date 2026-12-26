@@ -27,7 +27,6 @@ Mỗi sáng (khoảng **8:15–9:00 giờ Việt Nam**), GitHub Actions sẽ:
    - Tab **Variables** (không bắt buộc):
      | Biến | Mặc định | Ý nghĩa |
      |---|---|---|
-     | `TTS_PROVIDER` | `edge` | Dịch vụ giọng đọc. Dịch vụ khác lỗi thì tự quay về `edge` |
      | `EDGE_VOICE` | `vi-VN-HoaiMyNeural` | Giọng Edge TTS: `vi-VN-HoaiMyNeural` (nữ) hoặc `vi-VN-NamMinhNeural` (nam) |
      | `LLM_PROVIDER` | `auto` | `gemini` hoặc `claude`; `auto` = dùng khoá nào có (ưu tiên Gemini) |
      | `GEMINI_MODEL` | tự chọn | Để trống: tự chọn model Flash mới nhất đang có. Có thể đặt ví dụ `gemini-pro-latest` |
