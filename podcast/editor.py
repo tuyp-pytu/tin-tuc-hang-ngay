@@ -15,13 +15,13 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from . import gemini
 from .fetch import Item, fetch_bodies
 from .textclean import clean, first_sentences, sentences
 
 log = logging.getLogger(__name__)
 
 MODEL = os.environ.get("CLAUDE_MODEL") or "claude-opus-5-5"
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL") or "gemini-flash-latest"
 LLM_PROVIDER = (os.environ.get("LLM_PROVIDER") or "auto").lower()  # auto | gemini | claude
 NUM_VN = int(os.environ.get("NUM_VN", "5"))
 NUM_WORLD = int(os.environ.get("NUM_WORLD", "4"))
@@ -164,7 +164,7 @@ def _call_gemini(client, prompt: str, schema: dict, max_tokens: int) -> dict:
     )
     last = None
     for attempt in range(3):
-        resp = client.models.generate_content(model=GEMINI_MODEL, contents=prompt, config=cfg)
+        resp = client.models.generate_content(model=gemini.text_model(), contents=prompt, config=cfg)
         try:
             return json.loads(resp.text)
         except (TypeError, ValueError) as e:  # bị chặn hoặc JSON hỏng: thử lại
@@ -176,15 +176,13 @@ def _call_gemini(client, prompt: str, schema: dict, max_tokens: int) -> dict:
 
 def _make_client():
     """Chọn dịch vụ AI. Trả về (client, tên) hoặc (None, None) nếu không có khoá."""
-    has_gemini = bool(os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"))
+    has_gemini = bool(gemini.api_key())
     has_claude = bool(os.environ.get("ANTHROPIC_API_KEY"))
     use = LLM_PROVIDER
     if use == "auto":
         use = "gemini" if has_gemini else "claude" if has_claude else None
     if use == "gemini" and has_gemini:
-        from google import genai
-        return genai.Client(api_key=os.environ.get("GEMINI_API_KEY") or os.environ["GOOGLE_API_KEY"]), \
-            f"Gemini ({GEMINI_MODEL})"
+        return gemini.client(), f"Gemini ({gemini.text_model()})"
     if use == "claude" and has_claude:
         import anthropic
         return anthropic.Anthropic(), f"Claude ({MODEL})"

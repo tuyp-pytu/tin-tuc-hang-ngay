@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -29,6 +30,10 @@ def main() -> int:
     now = datetime.now(TZ)
     date_iso = now.strftime("%Y-%m-%d")
     date_vi = f"{WEEKDAYS[now.weekday()]}, ngày {now.day} tháng {now.month} năm {now.year}"
+
+    if os.environ.get("SKIP_IF_EXISTS") == "1" and any(e["date"] == date_iso for e in publish.load()):
+        logging.info("Đã có bản tin ngày %s, bỏ qua lần chạy này", date_iso)
+        return 0
 
     items = fetch.collect_all()
     if len(items) < 5:

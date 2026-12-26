@@ -2,7 +2,13 @@ name: Podcast tin tức hằng ngày
 
 on:
   schedule:
-    - cron: "0 2 * * *"   # 02:00 UTC = 9:00 sáng giờ Việt Nam
+    # GitHub hay chạy lịch trễ (có khi vài tiếng), nên đặt nhiều mốc: lần nào chạy trước thì tạo
+    # bản tin, các lần sau thấy đã có tập hôm nay thì bỏ qua (và là lần thử lại nếu lần trước lỗi).
+    # Giờ UTC + 7 = giờ Việt Nam.
+    - cron: "17 1 * * *"   # 8:17
+    - cron: "47 1 * * *"   # 8:47
+    - cron: "17 3 * * *"   # 10:17
+    - cron: "17 5 * * *"   # 12:17
   workflow_dispatch:
     inputs:
       dry_run:
@@ -46,6 +52,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'auto' }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          SKIP_IF_EXISTS: ${{ github.event_name == 'schedule' && '1' || '0' }}
           # Giọng đọc: mặc định Microsoft Edge TTS (miễn phí, không cần khoá)
           TTS_PROVIDER: ${{ vars.TTS_PROVIDER || 'edge' }}
           EDGE_VOICE: ${{ vars.EDGE_VOICE }}
@@ -78,6 +85,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs
           git commit -m "Tập podcast $(TZ=Asia/Ho_Chi_Minh date +%F)" || exit 0
+          git pull --rebase -q || true
           git push
 
       - uses: actions/upload-pages-artifact@v3

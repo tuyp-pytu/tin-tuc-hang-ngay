@@ -1,6 +1,6 @@
 # Tin tức hằng ngày — podcast tự động
 
-Mỗi sáng **9:00 (giờ Việt Nam)**, GitHub Actions sẽ:
+Mỗi sáng (khoảng **8:15–9:00 giờ Việt Nam**), GitHub Actions sẽ:
 
 1. **Gom tin** trong ~30 giờ qua từ RSS (hoặc quét trang chủ nếu RSS hỏng) của các báo chính luận
    — Nhân Dân, Báo Chính phủ, QĐND, CAND, VietnamPlus (TTXVN), VTV — và các báo lớn: VnExpress, Tuổi Trẻ,
@@ -9,7 +9,8 @@ Mỗi sáng **9:00 (giờ Việt Nam)**, GitHub Actions sẽ:
    để đối chiếu nguồn, tải nội dung bài, **viết tóm tắt và kịch bản** bằng AI (Google Gemini hoặc Claude) theo khung
    [`podcast/khung_kich_ban.md`](podcast/khung_kich_ban.md) (sửa file này để đổi cách viết).
    Văn bản được làm sạch: bỏ nhãn [Ảnh]/[Video], dòng ghi nguồn, chú thích ảnh; đọc đúng ngày tháng, viết tắt.
-3. **Đọc thành giọng nói** bằng Microsoft Edge TTS (miễn phí, không cần khoá). Có sẵn mã cho ElevenLabs
+3. **Đọc thành giọng nói** bằng Microsoft Edge TTS (miễn phí, không cần khoá). Nếu Edge lỗi, tự chuyển sang
+   Gemini TTS (khi có `GEMINI_API_KEY`), rồi Google Translate TTS, để ngày nào cũng có bản tin. Có sẵn mã cho ElevenLabs
    và dễ thêm dịch vụ khác (Google Cloud TTS, FPT.AI, Viettel AI…) trong `podcast/tts.py`.
 4. **Đăng lên GitHub Pages**: trang web cài được trên điện thoại (PWA) + nguồn RSS podcast `feed.xml`.
 
@@ -29,7 +30,9 @@ Mỗi sáng **9:00 (giờ Việt Nam)**, GitHub Actions sẽ:
      | `TTS_PROVIDER` | `edge` | Dịch vụ giọng đọc. Dịch vụ khác lỗi thì tự quay về `edge` |
      | `EDGE_VOICE` | `vi-VN-HoaiMyNeural` | Giọng Edge TTS: `vi-VN-HoaiMyNeural` (nữ) hoặc `vi-VN-NamMinhNeural` (nam) |
      | `LLM_PROVIDER` | `auto` | `gemini` hoặc `claude`; `auto` = dùng khoá nào có (ưu tiên Gemini) |
-     | `GEMINI_MODEL` | `gemini-flash-latest` | Ví dụ `gemini-pro-latest` để viết tốt hơn (tốn hạn mức hơn) |
+     | `GEMINI_MODEL` | tự chọn | Để trống: tự chọn model Flash mới nhất đang có. Có thể đặt ví dụ `gemini-pro-latest` |
+     | `TTS_PROVIDER` | `edge` | Giọng đọc chính: `edge`, `gemini`, `gtts`, `elevenlabs` |
+     | `GEMINI_VOICE` | `Kore` | Giọng Gemini TTS (ví dụ `Kore`, `Puck`, `Charon`, `Aoede`) |
      | `NUM_VN` | `5` | Số tin trong nước (mục Tin nóng / chính trị – xã hội) |
      | `NUM_WORLD` | `4` | Số tin chính trị thế giới |
 4. **Actions → Podcast tin tức hằng ngày → Run workflow** để chạy thử ngay
@@ -46,8 +49,8 @@ App nhớ vị trí đang nghe, có chỉnh tốc độ, tua 15/30 giây, điề
 
 ## Ghi chú
 
-- Lịch của GitHub Actions có thể trễ 5–30 phút lúc cao điểm. Muốn có bài đúng 9:00 thì sửa cron trong
-  `.github/workflows/daily-podcast.yml` sớm hơn (ví dụ `30 1 * * *` = 8:30).
+- Lịch của GitHub Actions có thể trễ (có khi vài tiếng), nên workflow đặt 4 mốc 8:17, 8:47, 10:17, 12:17:
+  lần nào chạy trước thì tạo bản tin, các lần sau tự bỏ qua — và là lần thử lại nếu lần trước lỗi.
 - Edge TTS là dịch vụ đọc to của trình duyệt Edge, không phải API chính thức; nếu Microsoft chặn, hãy chuyển sang
   dịch vụ khác qua `TTS_PROVIDER`.
 - Dùng lại ElevenLabs: bỏ dấu `#` ở 3 dòng `ELEVENLABS_*` trong workflow, đặt `TTS_PROVIDER=elevenlabs`
