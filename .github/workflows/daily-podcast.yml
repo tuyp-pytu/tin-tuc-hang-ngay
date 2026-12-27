@@ -11,6 +11,10 @@ on:
     - cron: "17 5 * * *"   # 12:17
   workflow_dispatch:
     inputs:
+      force:
+        description: "Tạo lại bản tin hôm nay dù đã có"
+        type: boolean
+        default: false
       dry_run:
         description: "Chỉ viết kịch bản, không đọc giọng nói (vẫn triển khai lại trang web)"
         type: boolean
@@ -52,7 +56,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'auto' }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          SKIP_IF_EXISTS: ${{ github.event_name == 'schedule' && '1' || '0' }}
+          # Đã có bản tin hôm nay thì bỏ qua, trừ khi chạy tay với ô "force"
+          SKIP_IF_EXISTS: ${{ inputs.force == true && '0' || '1' }}
           # Giọng đọc: mặc định Microsoft Edge TTS (miễn phí, không cần khoá)
           TTS_PROVIDER: ${{ vars.TTS_PROVIDER || 'edge' }}
           EDGE_VOICE: ${{ vars.EDGE_VOICE }}

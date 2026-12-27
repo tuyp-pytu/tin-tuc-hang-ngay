@@ -31,7 +31,7 @@ def main() -> int:
     date_iso = now.strftime("%Y-%m-%d")
     date_vi = f"{WEEKDAYS[now.weekday()]}, ngày {now.day} tháng {now.month} năm {now.year}"
 
-    if os.environ.get("SKIP_IF_EXISTS") == "1" and any(e["date"] == date_iso for e in publish.load()):
+    if not args.dry_run and os.environ.get("SKIP_IF_EXISTS") == "1" and any(e["date"] == date_iso for e in publish.load()):
         logging.info("Đã có bản tin ngày %s, bỏ qua lần chạy này", date_iso)
         return 0
 

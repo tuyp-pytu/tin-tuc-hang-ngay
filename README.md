@@ -58,3 +58,21 @@ App nhớ vị trí đang nghe, có chỉnh tốc độ, tua 15/30 giây, điề
 - Chạy tại máy: `pip install -r requirements.txt && python -m podcast.main --dry-run`.
 - Gói Gemini miễn phí có giới hạn số lần gọi mỗi ngày (app chỉ gọi 2 lần/ngày) và Google có thể dùng dữ liệu
   gửi lên để cải thiện sản phẩm; nội dung ở đây là tin báo công khai nên không đáng ngại.
+
+## Chạy đúng giờ bằng cron-job.org (khuyên dùng)
+
+Lịch hẹn giờ của GitHub có thể trễ nhiều tiếng hoặc bỏ lượt. Để bản tin có đúng giờ, nhờ cron-job.org (miễn phí)
+gọi GitHub chạy workflow:
+
+1. **Tạo token GitHub:** https://github.com/settings/personal-access-tokens/new → *Fine-grained token*.
+   Repository access: *Only select repositories* → `tin-tuc-hang-ngay`.
+   Permissions → Repository permissions → **Actions: Read and write**. Bấm *Generate token* và chép lại.
+2. **Tạo lịch:** đăng ký https://cron-job.org → *Create cronjob*:
+   - URL: `https://api.github.com/repos/tuyp-pytu/tin-tuc-hang-ngay/actions/workflows/daily-podcast.yml/dispatches`
+   - Schedule: mỗi ngày lúc **8:30**, múi giờ *Asia/Ho_Chi_Minh*
+     (nên thêm một lịch thứ hai lúc 9:30 để thử lại nếu lần đầu lỗi — đã có bản tin thì tự bỏ qua).
+   - Tab *Advanced*: Request method **POST**; Headers:
+     `Authorization: Bearer <token vừa tạo>`, `Accept: application/vnd.github+json`;
+     Request body: `{"ref":"main"}`.
+   - Bấm *Test run*: kết quả **204** là thành công (vào tab Actions sẽ thấy workflow đang chạy).
+3. Một lần chạy mất khoảng 10–20 phút, nên lịch 8:30 sẽ có bản tin trước 9 giờ.
