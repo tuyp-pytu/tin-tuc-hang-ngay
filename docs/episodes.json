@@ -1,5 +1,214 @@
 [
   {
+    "date": "2026-12-29",
+    "date_label": "Thứ Ba, ngày 29 tháng 12 năm 2026",
+    "published": "2026-12-29T02:01:02.896673+07:00",
+    "title": "Bản tin Tin tức hằng ngày: Thủ tướng kết thúc chuyến công tác Trung Quốc và Hoa Kỳ tập kích Cuba",
+    "description": "Bản tin tổng hợp ngày 29 tháng 12 năm 2026 phản ánh kết quả chuyến công tác của Thủ tướng Lê Minh Hưng tại Hội nghị cấp cao Hợp tác Mekong - Lan Thương và chỉ đạo trọng tâm của Tổng Bí thư, Chủ tịch nước Tô Lâm về xây dựng Đảng và tự chủ quốc gia. Điểm tin thế giới nổi bật với căng thẳng quân sự giữa Hoa Kỳ và Cuba, cùng diễn biến chính trị tại Thái Lan và Israel.",
+    "stories": [
+      {
+        "headline": "Thủ tướng Lê Minh Hưng kết thúc tốt đẹp chuyến công tác tại Trung Quốc và Hội nghị cấp cao MLC lần thứ năm",
+        "summary": "Thủ tướng Chính phủ Lê Minh Hưng đã về tới Hà Nội sau chuyến công tác tham dự Hội nghị cấp cao Hợp tác Mekong - Lan Thương lần thứ năm tại Quế Lâm, Trung Quốc. Việt Nam chính thức tiếp nhận vai trò đồng chủ trì MLC cùng Trung Quốc giai đoạn 2027-2028. Thủ tướng cũng đã hội đàm với Thủ tướng Trung Quốc Lý Cường và làm việc với một số tập đoàn lớn của nước bạn.",
+        "category": "Chính trị",
+        "experts": [
+          "Giáo sư, Tiến sĩ Thành Hán Bình, Viện trưởng điều hành Viện nghiên cứu khu vực và quốc gia thuộc Trường đại học Công nghiệp Chiết Giang (Trung Quốc) — Ba định hướng lớn của Việt Nam hoàn toàn phù hợp với Năm Trí tuệ nhân tạo ASEAN - Trung Quốc 2027 và khẳng định vai trò nòng cốt của Việt Nam — theo báo Nhân Dân đăng 20 giờ 42 ngày 28 tháng 12"
+        ],
+        "section": "vn",
+        "sources": [
+          {
+            "name": "Nhân Dân",
+            "url": "https://nhandan.vn/chuyen-gia-trung-quoc-danh-gia-cao-thong-diep-cua-thu-tuong-le-minh-hung-tai-hoi-nghi-cap-cao-mlc-post1013832.html"
+          },
+          {
+            "name": "Báo Chính phủ",
+            "url": "https://baochinhphu.vn/thu-tuong-le-minh-hung-ve-toi-ha-noi-ket-thuc-tot-dep-chuyen-cong-tac-tai-trung-quoc-102261228192710597.htm"
+          },
+          {
+            "name": "Báo Chính phủ",
+            "url": "https://baochinhphu.vn/thu-tuong-le-minh-hung-hoi-dam-voi-thu-tuong-trung-quoc-ly-cuong-102261228173404886.htm"
+          },
+          {
+            "name": "Báo Chính phủ",
+            "url": "https://baochinhphu.vn/thu-tuong-le-minh-hung-hoan-nghenh-tap-doan-yuchai-mo-rong-san-xuat-che-tao-nghien-cuu-phat-trien-tai-viet-nam-102261228144310343.htm"
+          }
+        ]
+      },
+      {
+        "headline": "Tổng Bí thư, Chủ tịch nước Tô Lâm chỉ đạo bảy nhiệm vụ trọng tâm ngành Tổ chức xây dựng Đảng",
+        "summary": "Tại Hội nghị toàn quốc tổng kết công tác tổ chức xây dựng Đảng năm 2026, Tổng Bí thư, Chủ tịch nước Tô Lâm yêu cầu toàn ngành chuyển biến mạnh mẽ trong thực tiễn năm 2027. Ban Tổ chức Trung ương đã hoàn thành 109 đề án, gấp gần hai lần năm trước và đạt hơn 67 phần trăm khối lượng công việc nhiệm kỳ. Người đứng đầu Đảng và Nhà nước nhấn mạnh bảy nhiệm vụ lớn, trước hết là năng lực tự quản trị và chỉnh đốn Đảng.",
+        "category": "Chính trị",
+        "experts": [],
+        "section": "vn",
+        "sources": [
+          {
+            "name": "Nhân Dân",
+            "url": "https://nhandan.vn/video-thoi-su-24h-ngay-28122026-tong-bi-thu-chu-tich-nuoc-to-lam-nam-2027-phai-la-nam-tao-chuyen-bien-manh-me-trong-thuc-tien-cong-tac-to-chuc-xay-dung-dang-post1013894.html"
+          },
+          {
+            "name": "Báo Chính phủ",
+            "url": "https://baochinhphu.vn/tong-bi-thu-chu-tich-nuoc-to-lam-tiep-tuc-nang-tam-nhan-thuc-xay-dung-dang-hoan-thien-the-che-va-to-chuc-thuc-hien-102261228152150262.htm"
+          },
+          {
+            "name": "VietnamPlus (TTXVN)",
+            "url": "https://www.vietnamplus.vn/dua-cong-tac-tham-muu-to-chuc-xay-dung-dang-vao-quy-dao-chu-dong-chuyen-nghiep-post1157214.vnp"
+          },
+          {
+            "name": "VTV",
+            "url": "https://vtv.vn/tong-bi-thu-chu-tich-nuoc-to-lam-chi-dao-7-nhiem-vu-trong-tam-cua-nganh-to-chuc-xay-dung-dang-100261228151521574.htm"
+          }
+        ]
+      },
+      {
+        "headline": "Ngành Nội chính Đảng triển khai nhiệm vụ năm 2027 và chuyển mạnh sang quản trị dữ liệu số",
+        "summary": "Chiều 28 tháng 12, Thường trực Ban Bí thư Trần Cẩm Tú dự Hội nghị triển khai nhiệm vụ năm 2027 của ngành Nội chính Đảng. Năm qua, ngành đã hoàn thành việc tháo gỡ khó khăn cho gần 3.800 dự án tồn đọng và đưa vào sử dụng gần 31.000 cơ sở nhà đất dôi dư. Ngành cũng tiên phong vận hành Trung tâm điều hành thông minh và xây dựng cơ sở dữ liệu quốc gia về phòng chống tham nhũng, lãng phí.",
+        "category": "Pháp luật",
+        "experts": [],
+        "section": "vn",
+        "sources": [
+          {
+            "name": "Báo Chính phủ",
+            "url": "https://baochinhphu.vn/thuong-truc-ban-bi-thu-tran-cam-tu-du-hoi-nghi-trien-khai-nhiem-vu-nam-2027-cua-nganh-noi-chinh-dang-102261228205812715.htm"
+          },
+          {
+            "name": "Quân đội Nhân dân",
+            "url": "https://www.qdnd.vn/chinh-tri/tin-tuc/dong-chi-tran-cam-tu-du-hoi-nghi-trien-khai-nhiem-vu-nam-2027-cua-nganh-noi-chinh-dang-1071008"
+          },
+          {
+            "name": "VietnamPlus (TTXVN)",
+            "url": "https://www.vietnamplus.vn/hoi-nghi-trien-khai-nhiem-vu-nam-2027-cua-nganh-noi-chinh-dang-post1157211.vnp"
+          },
+          {
+            "name": "VietnamPlus (TTXVN)",
+            "url": "https://www.vietnamplus.vn/thuong-truc-ban-bi-thu-tran-cam-tu-du-hoi-nghi-trien-khai-nhiem-vu-nam-2027-cua-nganh-noi-chinh-dang-post1157200.vnp"
+          }
+        ]
+      },
+      {
+        "headline": "Tổng Bí thư, Chủ tịch nước Tô Lâm yêu cầu hoàn thiện Đề án Chiến lược tự chủ quốc gia",
+        "summary": "Tổng Bí thư, Chủ tịch nước Tô Lâm đã chủ trì buổi làm việc với Ban Chính sách, chiến lược Trung ương về tiến độ Đề án Chiến lược tự chủ quốc gia. Chiến lược hướng tới mục tiêu đến năm 2030 giảm bớt những điểm phụ thuộc nguy hiểm và đến năm 2035 làm chủ nhiều công đoạn trong chuỗi giá trị quốc tế. Đề án quán triệt nguyên tắc sáu rõ và tập trung vào một số ưu tiên cấp bách.",
+        "category": "Chính trị",
+        "experts": [],
+        "section": "vn",
+        "sources": [
+          {
+            "name": "Báo Chính phủ",
+            "url": "https://baochinhphu.vn/tong-bi-thu-chu-tich-nuoc-to-lam-xay-dung-tu-chu-chien-luoc-bang-ban-linh-giu-vung-muc-tieu-va-nang-luc-thich-ung-102261228183247361.htm"
+          },
+          {
+            "name": "Quân đội Nhân dân",
+            "url": "https://www.qdnd.vn/chinh-tri/tin-tuc/tong-bi-thu-chu-tich-nuoc-to-lam-lam-viec-voi-cac-co-quan-ve-de-an-chien-luoc-tu-chu-quoc-gia-1070993"
+          },
+          {
+            "name": "VietnamPlus (TTXVN)",
+            "url": "https://www.vietnamplus.vn/tong-bi-thu-chu-tich-nuoc-to-lam-xay-dung-tu-chu-chien-luoc-bang-ban-linh-giu-vung-muc-tieu-va-nang-luc-thich-ung-post1157198.vnp"
+          },
+          {
+            "name": "VTV",
+            "url": "https://vtv.vn/tong-bi-thu-chu-tich-nuoc-xay-dung-tu-chu-chien-luoc-bang-ban-linh-giu-vung-muc-tieu-va-nang-luc-thich-ung-100261228193604255.htm"
+          }
+        ]
+      },
+      {
+        "headline": "Bảo hiểm Xã hội Việt Nam chi trả gộp hai tháng lương hưu vào kỳ tháng 1 năm 2027",
+        "summary": "Bảo hiểm Xã hội Việt Nam vừa ban hành văn bản triển khai chi trả gộp hai tháng lương hưu và trợ cấp bảo hiểm xã hội của tháng 1 và tháng 2 năm 2027 ngay trong kỳ chi trả đầu năm. Chính sách này áp dụng cho hơn 3,5 triệu người thụ hưởng trên toàn quốc để người dân chuẩn bị đón Tết Nguyên đán Đinh Mùi. Việc chi trả qua tài khoản cá nhân sẽ diễn ra trong hai ngày 4 và 5 tháng 1 năm 2027 tùy từng địa phương.",
+        "category": "Xã hội",
+        "experts": [],
+        "section": "vn",
+        "sources": [
+          {
+            "name": "Báo Chính phủ",
+            "url": "https://baochinhphu.vn/chi-tra-gop-hai-thang-luong-huu-tro-cap-bao-hiem-xa-hoi-trong-thang-1-2027-102261228194305294.htm"
+          },
+          {
+            "name": "VietnamPlus (TTXVN)",
+            "url": "https://www.vietnamplus.vn/bao-hiem-xa-hoi-chi-tra-gop-hai-thang-luong-huu-va-tro-cap-truoc-tet-nguyen-dan-post1157205.vnp"
+          },
+          {
+            "name": "Tuổi Trẻ",
+            "url": "https://tuoitre.vn/gop-chi-tra-luong-huu-thang-1-va-2-2027-cung-mot-ky-truoc-tet-nguyen-dan-10026122817405993.htm"
+          },
+          {
+            "name": "Thanh Niên",
+            "url": "https://thanhnien.vn/lich-chi-tra-gop-2-thang-luong-huu-truoc-tet-2027-tai-34-tinh-thanh-185261228173824261.htm"
+          }
+        ]
+      },
+      {
+        "headline": "Hoa Kỳ tập kích cơ sở quân sự tại cảng Havana, Cuba tuyên bố cắt đứt quan hệ ngoại giao",
+        "summary": "Hoa Kỳ đã tiến hành đợt tập kích quân sự nhằm vào cơ sở quân sự và xưởng đóng tàu hải quân tại cảng Havana của Cuba. Chủ tịch Cuba Miguel Diaz-Canel lên án hành động xâm lược và La Habana sau đó tuyên bố cắt đứt quan hệ ngoại giao với Washington. Bộ Ngoại giao Việt Nam khẳng định ủng hộ chủ quyền của Cuba và kêu gọi các bên chấm dứt ngay hoạt động quân sự.",
+        "category": "Thế giới",
+        "experts": [],
+        "section": "world",
+        "sources": [
+          {
+            "name": "Nhân Dân",
+            "url": "https://nhandan.vn/cuba-khang-dinh-lap-truong-bao-ve-chu-quyen-va-duy-tri-hoa-binh-post1013942.html"
+          },
+          {
+            "name": "Báo Chính phủ",
+            "url": "https://baochinhphu.vn/viet-nam-kien-dinh-ung-ho-doc-lap-chu-quyen-va-toan-ven-lanh-tho-cua-cuba-102261228204446694.htm"
+          },
+          {
+            "name": "Quân đội Nhân dân",
+            "url": "https://www.qdnd.vn/quoc-te/tin-tuc/tong-thong-my-donald-trump-hop-bao-ve-vu-tan-cong-cuba-1071028"
+          },
+          {
+            "name": "Quân đội Nhân dân",
+            "url": "https://www.qdnd.vn/quoc-te/tin-tuc/cuba-tuyen-bo-cat-dut-quan-he-ngoai-giao-voi-my-sau-vu-khong-kich-1071017"
+          }
+        ]
+      },
+      {
+        "headline": "Tòa án Tối cao Thái Lan đình chỉ chức vụ 25 thượng nghị sĩ đương nhiệm",
+        "summary": "Tòa án Tối cao Thái Lan quyết định đình chỉ chức vụ 25 thượng nghị sĩ với cáo buộc thao túng cuộc bầu cử Thượng viện năm 2024. Quyết định được đưa ra sau khi tòa thụ lý hồ sơ từ Ủy ban Bầu cử quốc gia. Nếu bị kết tội, các nghị sĩ này đối mặt với mức án tù lên tới 10 năm và bị cấm hoạt động chính trị trong một thập kỷ.",
+        "category": "Thế giới",
+        "experts": [
+          "Các nhà phân tích chính trị Thái Lan — Trong số 200 ghế thượng nghị sĩ nhiệm kỳ hiện tại có tỷ lệ đáng kể là cựu công chức, sĩ quan an ninh và người ủng hộ đảng Bhumjaithai — theo báo điện tử VnExpress đăng 19 giờ 35 ngày 28 tháng 12"
+        ],
+        "section": "world",
+        "sources": [
+          {
+            "name": "VnExpress",
+            "url": "https://vnexpress.net/25-thuong-nghi-si-thai-lan-bi-dinh-chi-chuc-vu-5161146.html"
+          }
+        ]
+      },
+      {
+        "headline": "Tân Thủ tướng Israel đối mặt làn sóng biểu tình bạo loạn sau hai tuần nhậm chức",
+        "summary": "Chính phủ liên minh mới của tân Thủ tướng Israel Gadi Eisenkot đang rung lắc dữ dội trước các cuộc biểu tình rầm rộ do cựu Thủ tướng Benjamin Netanyahu phát động. Cảnh sát Israel đã bắt giữ khoảng 100 người sau các vụ đụng độ bạo lực trên đường phố cuối tuần qua. Làn sóng phản đối nhắm thẳng vào thỏa hiệp chính trị giữa phe cầm quyền và các đảng phái của người Arab.",
+        "category": "Thế giới",
+        "experts": [
+          "Mazal Mualem, nhà phân tích chính trị Israel — Nhiệm kỳ của tân Thủ tướng nhiều khả năng sẽ chìm trong biến động nội bộ khi đất nước rơi vào cuộc khủng hoảng bản sắc và va chạm gay gắt giữa các tầng lớp — theo báo điện tử VnExpress đăng 12 giờ 01 ngày 28 tháng 12"
+        ],
+        "section": "world",
+        "sources": [
+          {
+            "name": "VnExpress",
+            "url": "https://vnexpress.net/song-bieu-tinh-bao-loan-thanh-phep-thu-som-voi-tan-thu-tuong-israel-5160838.html"
+          }
+        ]
+      },
+      {
+        "headline": "Đức phê duyệt xuất khẩu vũ khí đạt mức kỷ lục gần 21 tỷ euro trong năm 2026",
+        "summary": "Chính phủ Đức vừa công bố số liệu cấp phép xuất khẩu vũ khí và trang thiết bị quân sự năm 2026 đạt 20,7 tỷ euro, mức cao nhất từ trước đến nay. Ukraine giữ vị trí khách hàng lớn nhất với hơn sáu tỷ euro giá trị vũ khí được phê duyệt. Ngành công nghiệp quốc phòng của nền kinh tế lớn nhất châu Âu ghi nhận doanh thu và lợi nhuận tăng trưởng nhảy vọt.",
+        "category": "Thế giới",
+        "experts": [],
+        "section": "world",
+        "sources": [
+          {
+            "name": "VietnamPlus (TTXVN)",
+            "url": "https://www.vietnamplus.vn/duc-phe-duyet-xuat-khau-vu-khi-o-muc-cao-ky-luc-post1157208.vnp"
+          }
+        ]
+      }
+    ],
+    "script": "Xin kính chào quý thính giả, quý vị đang theo dõi bản tin Tin tức hằng ngày hôm nay, Thứ Ba, ngày 29 tháng 12 năm 2026. Chương trình hôm nay có những tin tức đáng chú ý: Thủ tướng Lê Minh Hưng kết thúc chuyến công tác tại Trung Quốc và nhận trọng trách đồng chủ trì Mekong - Lan Thương; Tổng Bí thư, Chủ tịch nước Tô Lâm chỉ đạo đột phá trong công tác tổ chức xây dựng Đảng và chiến lược tự chủ quốc gia; Cả nước chuẩn bị chi trả gộp hai tháng lương hưu trước thềm năm mới; Căng thẳng bùng phát dữ dội khi Hoa Kỳ tập kích vào cảng thủ đô La Habana của Cuba; và Tòa án Tối cao Thái Lan đình chỉ chức vụ hai mươi lăm thượng nghị sĩ.\n\nThưa quý vị, mở đầu mục tin nóng chính trị xã hội là kết quả chuyến công tác của người đứng đầu Chính phủ tại Trung Quốc. Thủ tướng Chính phủ Lê Minh Hưng vừa về tới Hà Nội sau khi tham dự Hội nghị cấp cao Hợp tác Mekong - Lan Thương lần thứ năm tại thành phố Quế Lâm. Tại hội nghị, Việt Nam đã chính thức tiếp nhận vai trò đồng chủ trì cơ chế này cùng Trung Quốc giai đoạn 2027 - 2028. Đây là lần đầu tiên nước ta đảm nhận vị trí quan trọng này kể từ khi khuôn khổ hợp tác thành lập. Thủ tướng Lê Minh Hưng đã nêu ba định hướng chiến lược lớn, trong đó nhấn mạnh đổi mới sáng tạo, lấy người dân làm trung tâm và bảo đảm an ninh nguồn nước bền vững. Trong khuôn khổ chuyến đi, Thủ tướng cũng đã hội đàm với Thủ tướng Quốc vụ viện Trung Quốc Lý Cường và tiếp lãnh đạo các tập đoàn kinh tế hàng đầu. Theo Báo điện tử Chính phủ và báo Nhân Dân, chuyến công tác đã tăng cường tin cậy chính trị và mở ra cơ hội kinh tế thực chất giữa hai nước. Trả lời phỏng vấn báo Nhân Dân lúc 20 giờ 42 phút ngày 28 tháng 12, Giáo sư, Tiến sĩ Thành Hán Bình, Viện trưởng điều hành Viện nghiên cứu khu vực và quốc gia thuộc Trường đại học Công nghiệp Chiết Giang nhận định, ba định hướng của Việt Nam hoàn toàn phù hợp với Năm Trí tuệ nhân tạo ASEAN - Trung Quốc 2027. Chuyên gia khẳng định sáng kiến của Việt Nam thể hiện vai trò nòng cốt, giúp củng cố chuỗi cung ứng khu vực trong bối cảnh chủ nghĩa đơn phương gia tăng. Dư luận quốc tế đánh giá việc Việt Nam đảm nhận vai trò đồng chủ trì sẽ tạo xung lực mới cho sự phát triển của toàn lưu vực.\n\nXin chuyển sang thông tin về công tác xây dựng Đảng trong ngày hôm qua. Sáng 28 tháng 12, tại Hà Nội, Ban Tổ chức Trung ương đã tổ chức Hội nghị toàn quốc tổng kết công tác năm 2026 và triển khai nhiệm vụ năm 2027 với gần ba mươi nghìn đại biểu tham dự. Tổng Bí thư, Chủ tịch nước Tô Lâm dự và chỉ đạo hội nghị, nhấn mạnh yêu cầu năm 2027 phải tạo chuyển biến mạnh mẽ trong thực tiễn. Báo cáo của ngành cho biết Ban Tổ chức Trung ương đã hoàn thành 109 đề án, gấp gần hai lần năm trước và hoàn thành trên 67 phần trăm nhiệm vụ của cả nhiệm kỳ. Đáng chú ý, cơ quan này đã lượng hóa việc ứng dụng trí tuệ nhân tạo và chuyển đổi số, dự báo giảm gần chín phần trăm giờ công để đề xuất giảm hơn 11 phần trăm biên chế giai đoạn tới. Theo phản ánh của Báo điện tử Chính phủ, Đài Truyền hình Việt Nam và Thông tấn xã Việt Nam, Tổng Bí thư, Chủ tịch nước Tô Lâm đã quán triệt bảy nhiệm vụ trọng tâm. Trong đó, người đứng đầu Đảng yêu cầu toàn ngành phải tự quản trị, tự chấn chỉnh và khắc phục triệt để bệnh hình thức. Đánh giá về chỉ đạo này, toàn hệ thống chính trị nhận định việc đổi mới phương thức làm việc dựa trên dữ liệu số sẽ là bước ngoặt nâng cao năng lực thực thi của đội ngũ cán bộ các cấp trong nhiệm kỳ mới.\n\nTiếp nối tinh thần đổi mới thể chế và kỷ cương công vụ là những kết quả tích cực trong lĩnh vực nội chính. Chiều 28 tháng 12, Thường trực Ban Bí thư Trần Cẩm Tú đã chủ trì Hội nghị triển khai nhiệm vụ năm 2027 của ngành Nội chính Đảng. Báo cáo hội nghị nêu rõ, năm 2026 là năm đầu tiên triển khai Nghị quyết Đại hội 14 của Đảng với nhiều kết quả nổi bật về tham mưu chiến lược. Ngành đã phối hợp tháo gỡ dứt điểm khó khăn cho gần 3.800 dự án tồn đọng, đưa gần 31.000 cơ sở nhà đất dôi dư vào khai thác. Ban Nội chính Trung ương cũng trở thành đơn vị đi đầu khi đưa vào vận hành Trung tâm điều hành thông minh và xây dựng cơ sở dữ liệu quốc gia về phòng chống tham nhũng, lãng phí. Theo Báo điện tử Chính phủ và Thông tấn xã Việt Nam, đồng chí Trần Cẩm Tú nhấn mạnh toàn ngành cần chuyển mạnh từ tư duy xử lý sang quản trị và phòng ngừa thất thoát. Điểm cần theo dõi sát trong thời gian tới là việc triển khai ba nghị quyết đặc thù của Quốc hội về xử lý vi phạm kinh tế và thu hồi tài sản công không qua kết tội.\n\nMột nội dung chiến lược quan trọng khác cũng vừa được lãnh đạo Đảng chỉ đạo cụ thể. Chiều 28 tháng 12, Tổng Bí thư, Chủ tịch nước Tô Lâm đã làm việc với Ban Chính sách, chiến lược Trung ương về tiến độ xây dựng Đề án Chiến lược tự chủ quốc gia. Đề án đặt ra tầm nhìn đến năm 2035, định hướng đến năm 2130, gắn với mục tiêu bảo vệ vững chắc độc lập dân tộc và nâng cao tiềm lực nội sinh. Tổng Bí thư, Chủ tịch nước yêu cầu xác định rõ các điểm nghẽn, tập trung bảo vệ các chức năng thiết yếu đến năm 2030 và làm chủ các công nghệ then chốt vào năm 2035. Theo Thông tấn xã Việt Nam và Đài Truyền hình Việt Nam, yêu cầu then chốt được đưa ra là phải áp dụng nguyên tắc sáu rõ và tính toán đủ cái giá của sự tự chủ để tránh bị động trước những biến động địa chính trị. Các ban ngành trung ương đang gấp rút hoàn thiện dự thảo nghị quyết để trình Ban Chấp hành Trung ương xem xét trong thời gian tới.\n\nXin chuyển sang thông tin dân sinh được hàng triệu người dân quan tâm trước thềm năm mới. Bảo hiểm Xã hội Việt Nam vừa ban hành văn bản hướng dẫn chi trả gộp hai tháng lương hưu và trợ cấp bảo hiểm xã hội của tháng 1 và tháng 2 năm 2027 ngay trong tháng 1 tới. Đợt chi trả này nhằm tạo điều kiện cho hơn ba triệu năm trăm nghìn người thụ hưởng có thêm tài chính vui xuân đón Tết Nguyên đán Đinh Mùi. Với người nhận qua tài khoản cá nhân, cơ quan bảo hiểm sẽ chuyển tiền vào ngày 4 tháng 1 đối với 21 tỉnh thành và ngày 5 tháng 1 đối với 13 tỉnh thành còn lại. Đối với người già yếu, bệnh tật nhận tiền mặt, bưu điện các địa phương sẽ bố trí nhân lực phát tiền tận nhà. Theo báo Tuổi Trẻ và Thanh Niên, các địa phương đang rà soát danh sách để tiền đến tay người dân đầy đủ, đúng hạn trước khi kỳ nghỉ Tết bắt đầu.\n\nTiếp theo bản tin, xin mời quý vị cùng chuyển sang mục tin chính trị thế giới với những diễn biến an ninh đặc biệt nghiêm trọng.\n\nCăng thẳng giữa Hoa Kỳ và Cuba vừa bùng nổ đỉnh điểm sau một đợt không kích bất ngờ. Quân đội Hoa Kỳ đã tiến hành tập kích bằng đường không nhằm vào cơ sở quân sự và xưởng đóng tàu hải quân tại cảng Havana của Cuba. Chủ tịch Cuba Miguel Diaz-Canel khẳng định nước này luôn yêu chuộng hòa bình, chưa từng phát triển vũ khí tấn công lãnh thổ nước khác nhưng bảo lưu quyền tự vệ chính đáng. Ngay sau vụ tấn công, chính quyền Cuba đã tuyên bố chính thức cắt đứt quan hệ ngoại giao với Washington. Theo phản ánh của Báo điện tử Chính phủ và báo Quân đội Nhân dân đêm 28 tháng 12, Người Phát ngôn Bộ Ngoại giao Việt Nam Phạm Thu Hằng tuyên bố Việt Nam phản đối mọi hành vi sử dụng vũ lực xâm phạm chủ quyền quốc gia, kiên định ủng hộ Cuba và kêu gọi các bên lập tức chấm dứt các hoạt động quân sự. Đại sứ quán nước ta tại Cuba xác nhận cộng đồng người Việt tại đây hiện vẫn an toàn. Vụ việc đang đẩy cục diện an ninh khu vực Mỹ Latinh vào vòng xoáy đối đầu nguy hiểm, đe dọa trực tiếp môi trường hòa bình tại vùng biển Caribe.\n\nXin chuyển sang một diễn biến chính trị đáng chú ý tại khu vực Đông Nam Á. Tòa án Tối cao Thái Lan đã ra lệnh đình chỉ chức vụ ngay lập tức đối với hai mươi lăm thượng nghị sĩ đương nhiệm vì các cáo buộc gian lận bầu cử. Quyết định được đưa ra sau khi tòa thụ lý hồ sơ từ Ủy ban Bầu cử quốc gia về việc các ứng viên thông đồng bỏ phiếu chéo trong kỳ bầu cử Thượng viện năm 2024. Theo báo điện tử VnExpress đăng tối 28 tháng 12, các nghị sĩ này có nguy cơ bị phạt tù đến mười năm và bị cấm hoạt động chính trị một thập kỷ nếu bị kết tội. Các nhà phân tích chính trị tại Thái Lan chỉ ra rằng cơ cấu Thượng viện khóa này tập trung rất nhiều cựu tướng lĩnh quân đội, cảnh sát và các nhân vật thân đảng Bhumjaithai. Dư luận nhận định biến cố pháp lý này có thể làm tê liệt tiến trình thông qua các dự luật quan trọng và thổi bùng lại làn sóng biểu tình đòi cải cách chính trị tại thủ đô Bangkok trong những tuần tới.\n\nCũng tại khu vực Trung Đông, chính trường Israel đang rung chuyển dữ dội trước sức ép đường phố. Mới nhậm chức được hai tuần, tân Thủ tướng Israel Gadi Eisenkot đã phải đối mặt làn sóng biểu tình bạo loạn do cựu Thủ tướng Benjamin Netanyahu phát động. Cảnh sát Israel đã bắt giữ khoảng 100 người sau các vụ đụng độ dữ dội hôm 26 tháng 12. Phe đối lập cánh hữu bác bỏ tính chính danh của chính phủ mới và công kích gay gắt các đảng phái đại diện cho cử tri người Arab trong liên minh cầm quyền. Theo báo điện tử VnExpress, nhà phân tích chính trị Israel Mazal Mualem nhận định, nhiệm kỳ của ông Eisenkot nhiều khả năng sẽ chìm trong bất ổn nội bộ do cuộc va chạm sâu sắc giữa các tầng lớp xã hội. Tình trạng chia rẽ sắc tộc gia tăng đang đe dọa nghiêm trọng sự tồn tại của chính phủ liên minh mong manh tại Tel Aviv.\n\nKhép lại mục tin thế giới là báo cáo kỷ lục về hoạt động quốc phòng tại châu Âu. Chính phủ Đức xác nhận đã phê duyệt các giấy phép xuất khẩu vũ khí và trang thiết bị quân sự với tổng trị giá kỷ lục 20,7 tỷ euro trong năm 2026. Con số này tăng khoảng năm mươi lăm phần trăm so với đỉnh cao cũ của năm 2024. Trong danh sách khách hàng, Ukraine tiếp tục dẫn đầu với hơn sáu tỷ euro, tiếp theo là Hoa Kỳ, Hà Lan và Israel. Theo phóng viên Thông tấn xã Việt Nam tại Berlin, Bộ trưởng Ngoại giao Đức Johann Wadephul nhận định nhu cầu mua sắm quân sự tăng vọt xuất phát từ hàng loạt điểm nóng xung đột bùng phát trên toàn cầu. Xu hướng chạy đua trang bị vũ khí này cho thấy châu Âu đang bước vào chu kỳ tái vũ trang quy mô lớn, tiềm ẩn nhiều hệ lụy đối với an ninh quốc tế lâu dài.\n\nThưa quý vị, thông tin vừa rồi cũng đã khép lại bản tin Tin tức hằng ngày hôm nay, Thứ Ba, ngày 29 tháng 12 năm 2026. Cảm ơn sự quan tâm theo dõi của quý thính giả. Kính chúc quý vị một ngày làm việc hiệu quả và xin hẹn gặp lại trong bản tin phát thanh tiếp theo.",
+    "audio": "audio/2026-12-29.mp3",
+    "bytes": 3434492,
+    "duration": 572,
+    "voice": "Microsoft Edge TTS"
+  },
+  {
     "date": "2026-12-28",
     "date_label": "Thứ Hai, ngày 28 tháng 12 năm 2026",
     "published": "2026-12-28T13:12:18.655430+07:00",
