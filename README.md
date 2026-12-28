@@ -48,7 +48,7 @@ App nhớ vị trí đang nghe, có chỉnh tốc độ, tua 15/30 giây, điề
 
 ## Ghi chú
 
-- Lịch của GitHub Actions có thể trễ (có khi vài tiếng), nên workflow đặt 4 mốc 8:17, 8:47, 10:17, 12:17:
+- Lịch của GitHub Actions có thể trễ (có khi vài tiếng), nên workflow đặt 6 mốc 8:17, 8:47, 10:17, 12:17, 15:17, 18:17:
   lần nào chạy trước thì tạo bản tin, các lần sau tự bỏ qua — và là lần thử lại nếu lần trước lỗi.
 - Edge TTS là dịch vụ đọc to của trình duyệt Edge, không phải API chính thức; nếu Microsoft chặn, hãy chuyển sang
   dịch vụ khác qua `TTS_PROVIDER`.

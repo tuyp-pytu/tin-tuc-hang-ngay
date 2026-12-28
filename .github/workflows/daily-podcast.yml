@@ -9,6 +9,8 @@ on:
     - cron: "47 1 * * *"   # 8:47
     - cron: "17 3 * * *"   # 10:17
     - cron: "17 5 * * *"   # 12:17
+    - cron: "17 8 * * *"   # 15:17
+    - cron: "17 11 * * *"  # 18:17
   workflow_dispatch:
     inputs:
       force:

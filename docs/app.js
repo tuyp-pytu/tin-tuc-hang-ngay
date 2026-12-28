@@ -64,7 +64,7 @@ function show(ep, autoplay = false) {
 function renderList() {
   const ul = $("#list");
   if (!episodes.length) {
-    ul.replaceChildren(el("li", { class: "muted" }, "Chưa có tập nào. Tập đầu tiên sẽ xuất hiện sau 9 giờ sáng."));
+    ul.replaceChildren(el("li", { class: "muted" }, "Chưa có tập nào. Bản tin được cập nhật mỗi ngày."));
     return;
   }
   ul.replaceChildren(...episodes.map((ep) => {
