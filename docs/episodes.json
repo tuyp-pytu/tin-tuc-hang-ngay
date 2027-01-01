@@ -1,5 +1,211 @@
 [
   {
+    "date": "2027-01-02",
+    "date_label": "Thứ Bảy, ngày 2 tháng 1 năm 2027",
+    "published": "2027-01-02T01:54:54.987783+07:00",
+    "title": "Bản tin thời sự 2/1/2027: Thông điệp năm tăng tốc của người đứng đầu Đảng, Nhà nước và hàng loạt chính sách mới có hiệu lực",
+    "description": "Bản tin thời sự tổng hợp ngày 2 tháng 1 năm 2027 điểm lại thông điệp đầu năm của Tổng Bí thư, Chủ tịch nước Tô Lâm và các chính sách lao động, tiền lương mới có hiệu lực. Phần tin quốc tế cập nhật tuyên bố thử nghiệm phòng không của Triều Tiên cùng diễn biến rút quân của lực lượng gìn giữ hòa bình Liên hợp quốc tại Lebanon.",
+    "stories": [
+      {
+        "headline": "Tổng Bí thư, Chủ tịch nước Tô Lâm gửi thông điệp về nội lực Việt Nam trong năm tăng tốc 2027",
+        "summary": "Nhân dịp đầu năm mới 2027, Tổng Bí thư, Chủ tịch nước Tô Lâm có bài viết quan trọng khẳng định quyết tâm tăng tốc thực hiện Nghị quyết Đại hội 14 của Đảng. Đất nước phấn đấu mức tăng trưởng tổng sản phẩm nội địa từ 10 phần trăm trở lên đi đôi với ổn định kinh tế vĩ mô. Người đứng đầu Đảng và Nhà nước nhấn mạnh hai câu hỏi thước đo cho mọi quyết sách là cơ hội vươn lên của người dân và năng lực làm chủ của người Việt Nam.",
+        "category": "Chính trị",
+        "experts": [
+          "Trịnh Thị Tú Anh, đại biểu Quốc hội đoàn Lâm Đồng — bài viết đặt ra hai thước đo rất thiết thực về chất lượng phát triển và hiệu quả chính sách; cần tạo môi trường thể chế thuận lợi và bảo vệ sức mua đồng lương của người dân — theo báo Tuổi Trẻ",
+          "Tạ Văn Hạ, Phó Chủ nhiệm Ủy ban Văn hóa và Xã hội của Quốc hội — hai câu hỏi không chỉ đề cập mục tiêu thụ hưởng thành quả phát triển mà còn đặt ra yêu cầu nâng cao năng lực của chính chủ thể tạo nên sự phát triển — theo báo Tuổi Trẻ"
+        ],
+        "section": "vn",
+        "sources": [
+          {
+            "name": "Nhân Dân",
+            "url": "https://nhandan.vn/video-thoi-su-24h-ngay-112027-noi-luc-viet-nam-trong-nam-tang-toc-2027-post1014875.html"
+          },
+          {
+            "name": "VTV",
+            "url": "https://vtv.vn/bai-viet-cua-tong-bi-thu-chu-tich-nuoc-to-lam-noi-luc-viet-nam-trong-nam-tang-toc-2027-100261231211839964.htm"
+          },
+          {
+            "name": "VnExpress",
+            "url": "https://vnexpress.net/noi-luc-viet-nam-trong-nam-tang-toc-2027-5162691.html"
+          },
+          {
+            "name": "Tuổi Trẻ",
+            "url": "https://tuoitre.vn/tu-thong-diep-cua-tong-bi-thu-chu-tich-nuoc-to-lam-boi-dap-noi-luc-quoc-gia-tu-suc-manh-cua-nhan-dan-100270101162642321.htm"
+          }
+        ]
+      },
+      {
+        "headline": "Chính thức áp dụng mức lương tối thiểu vùng mới và loạt chính sách an sinh xã hội từ đầu năm 2027",
+        "summary": "Từ ngày 1 tháng 1 năm 2027, mức lương tối thiểu vùng theo hợp đồng lao động tăng lên dao động từ 4,04 triệu đến 5,7 triệu đồng một tháng. Doanh nghiệp vi phạm trả lương thấp hơn mức quy định có thể bị xử phạt hành chính lên tới 150 triệu đồng và buộc bồi hoàn tiền lãi. Cùng thời điểm, hàng loạt chính sách hỗ trợ tài chính cho phụ nữ sinh con, trợ cấp ăn trưa cho trẻ mầm non và hạn mức vay vốn sinh viên chính thức đi vào cuộc sống.",
+        "category": "Xã hội",
+        "experts": [
+          "Trần Ngọc Thích, luật sư điều hành Công ty Luật Thích và các Cộng sự tại Thành phố Hồ Chí Minh — người sử dụng lao động cần khẩn trương rà soát lại vùng lương, điều chỉnh thang bảng lương, ký phụ lục hợp đồng và cân đối mức đóng bảo hiểm xã hội theo quy định mới — theo báo Tuổi Trẻ"
+        ],
+        "section": "vn",
+        "sources": [
+          {
+            "name": "Quân đội Nhân dân",
+            "url": "https://www.qdnd.vn/xa-hoi/chinh-sach/tang-luong-toi-thieu-vung-va-nhung-chinh-sach-moi-tu-thang-1-2027-1071558"
+          },
+          {
+            "name": "VnExpress",
+            "url": "https://vnexpress.net/chinh-sach-moi-tac-dong-truc-tiep-den-lao-dong-nam-2027-5161746.html"
+          },
+          {
+            "name": "VnExpress",
+            "url": "https://vnexpress.net/chinh-sach-noi-bat-co-hieu-luc-tu-thang-1-5161659.html"
+          },
+          {
+            "name": "Tuổi Trẻ",
+            "url": "https://tuoitre.vn/tu-1-1-2027-doanh-nghiep-tra-luong-thap-hon-luong-toi-thieu-vung-co-the-bi-phat-den-150-trieu-dong-100270101151900598.htm"
+          }
+        ]
+      },
+      {
+        "headline": "Ban Bí thư yêu cầu các địa phương hành động quyết liệt và xử lý dứt điểm hơn 9.600 cơ sở nhà đất dôi dư",
+        "summary": "Ban Bí thư Trung ương Đảng vừa ban hành Kết luận số 152 về tình hình địa phương năm 2026 và nhiệm vụ trọng tâm năm 2027. Văn bản yêu cầu các tỉnh ủy, thành ủy chuyển mạnh từ triển khai chủ trương sang tạo ra kết quả thực tế, phấn đấu đóng góp vào mục tiêu tăng trưởng hai con số. Trọng tâm chỉ đạo là khẩn trương tháo gỡ điểm nghẽn dự án và hoàn thành xử lý dứt điểm 9.662 cơ sở nhà đất còn dôi dư.",
+        "category": "Chính trị",
+        "experts": [],
+        "section": "vn",
+        "sources": [
+          {
+            "name": "VTV",
+            "url": "https://vtv.vn/ket-luan-cua-ban-bi-thu-ve-tinh-hinh-cac-dia-phuong-nam-2026-phuong-huong-nhiem-vu-nam-2027-100261231220213664.htm"
+          },
+          {
+            "name": "VTV",
+            "url": "https://vtv.vn/trien-khai-nhiem-vu-2027-ngay-tu-dau-nam-day-manh-xay-dung-dang-hoan-thien-vi-tri-viec-lam-100261230204224482.htm"
+          },
+          {
+            "name": "Tuổi Trẻ",
+            "url": "https://tuoitre.vn/ban-bi-thu-tap-trung-hoan-thien-bo-tri-sap-xep-can-bo-theo-vi-tri-viec-lam-100270101075953691.htm"
+          },
+          {
+            "name": "Dân Trí",
+            "url": "https://dantri.com.vn/thoi-su/ban-bi-thu-yeu-cau-xu-ly-9662-co-so-nha-dat-doi-du-20261231231758597.htm"
+          }
+        ]
+      },
+      {
+        "headline": "Bộ Chính trị chỉ đạo tiếp tục đẩy mạnh phát triển con người Việt Nam toàn diện theo vòng đời",
+        "summary": "Thường trực Ban Bí thư Trần Cẩm Tú vừa thay mặt Bộ Chính trị ký ban hành Kết luận số 151 về phát triển con người Việt Nam toàn diện trong kỷ nguyên mới. Kết luận định hướng xây dựng chính sách tiếp cận xuyên suốt từ giai đoạn trước khi sinh cho đến tuổi già. Bộ Chính trị nhấn mạnh nguyên tắc lấy con người làm trung tâm, đồng thời giao nhiệm vụ xây dựng bộ chỉ số phát triển con người phù hợp thông lệ quốc tế.",
+        "category": "Chính trị - Xã hội",
+        "experts": [],
+        "section": "vn",
+        "sources": [
+          {
+            "name": "VTV",
+            "url": "https://vtv.vn/ket-luan-cua-bo-chinh-tri-ve-tiep-tuc-day-manh-phat-trien-con-nguoi-viet-nam-toan-dien-trong-ky-nguyen-moi-100261231214417496.htm"
+          },
+          {
+            "name": "VnExpress",
+            "url": "https://vnexpress.net/bo-chinh-tri-yeu-cau-phat-trien-con-nguoi-tu-truoc-khi-sinh-den-tuoi-gia-5162693.html"
+          },
+          {
+            "name": "Tuổi Trẻ",
+            "url": "https://tuoitre.vn/bo-chinh-tri-phat-trien-con-nguoi-toan-dien-tu-truoc-khi-sinh-den-tuoi-gia-100270101085120193.htm"
+          }
+        ]
+      },
+      {
+        "headline": "Không khí lạnh tăng cường liên tục khiến miền Bắc rét sâu và miền Trung có mưa lớn",
+        "summary": "Không khí lạnh tăng cường đang tràn sâu xuống các tỉnh miền Bắc và miền Trung nước ta. Khu vực Bắc Bộ bước vào đợt rét khô sâu với nhiệt độ thấp nhất vùng núi có nơi dưới 8 độ C, trong khi các tỉnh từ Hà Tĩnh đến Quảng Ngãi xuất hiện mưa rào và dông rải rác. Trên biển ghi nhận gió đông bắc giật mạnh cấp 8 đến cấp 9 kèm sóng cao nguy hiểm.",
+        "category": "Thời tiết",
+        "experts": [],
+        "section": "vn",
+        "sources": [
+          {
+            "name": "Nhân Dân",
+            "url": "https://nhandan.vn/video-khong-khi-lanh-tang-cuong-vung-nui-va-trung-du-bac-bo-ret-dam-post1014879.html"
+          },
+          {
+            "name": "Nhân Dân",
+            "url": "https://nhandan.vn/video-du-bao-thoi-tiet-dem-nay-va-ngay-mai-212027-khong-khi-lanh-lien-tuc-tang-cuong-mien-bac-ret-sau-mien-trung-co-mua-to-post1014845.html"
+          },
+          {
+            "name": "Quân đội Nhân dân",
+            "url": "https://www.qdnd.vn/xa-hoi/tin-tuc/thoi-tiet-chieu-va-dem-1-1-2027-khong-khi-lanh-tang-cuong-bac-bo-co-mua-vai-noi-1071548"
+          },
+          {
+            "name": "Tuổi Trẻ",
+            "url": "https://tuoitre.vn/khong-khi-lanh-tang-cuong-mien-bac-ret-sau-hon-tu-ngay-mai-100270101173135911.htm"
+          }
+        ]
+      },
+      {
+        "headline": "Triều Tiên lần đầu công bố thử nghiệm thành công tổ hợp đánh chặn tên lửa đạn đạo",
+        "summary": "Nhà lãnh đạo Triều Tiên Kim Jong Un tuyên bố hệ thống tên lửa phòng không nội địa của nước này đã bắn hạ thành công nhiều loại tên lửa đạn đạo trong đợt thử nghiệm tháng 12 năm 2026. Bình Nhưỡng khẳng định công nghệ quốc phòng đã bước lên tầm cao mới sau khi thị sát nhà máy vũ khí và xưởng đóng tàu chiến cỡ lớn. Hoạt động thị sát này nằm trong chuỗi 62 sự kiện quân sự mà ông Kim Jong Un tham dự trong năm qua.",
+        "category": "Quân sự thế giới",
+        "experts": [
+          "Shin Seung-ki, chuyên gia tại Viện Phân tích Quốc phòng Hàn Quốc — cơ sở sản xuất đạn dược mới của Triều Tiên sở hữu trang thiết bị rất hiện đại và có khả năng sản xuất hàng loạt hai hệ thống đánh chặn cùng lúc — theo báo VnExpress"
+        ],
+        "section": "world",
+        "sources": [
+          {
+            "name": "VietnamPlus (TTXVN)",
+            "url": "https://www.vietnamplus.vn/trieu-tien-lan-dau-tuyen-bo-danh-chan-thanh-cong-ten-lua-dan-dao-post1157917.vnp"
+          },
+          {
+            "name": "VnExpress",
+            "url": "https://vnexpress.net/trieu-tien-thu-thanh-cong-la-chan-ten-lua-dan-dao-5162619.html"
+          }
+        ]
+      },
+      {
+        "headline": "Phái bộ gìn giữ hòa bình Liên hợp quốc bắt đầu rút toàn bộ lực lượng khỏi Lebanon",
+        "summary": "Lực lượng Lâm thời Liên hợp quốc tại Lebanon đã chính thức khởi động quy trình rút quân từ ngày 1 tháng 1 năm 2027. Động thái diễn ra ngay sau khi nhiệm kỳ hoạt động của phái bộ kết thúc vào thời khắc chuyển giao năm mới. Việc rút quân đánh dấu bước ngoặt lớn trong cục diện giám sát an ninh tại khu vực biên giới miền nam Lebanon.",
+        "category": "Chính trị thế giới",
+        "experts": [],
+        "section": "world",
+        "sources": [
+          {
+            "name": "Quân đội Nhân dân",
+            "url": "https://www.qdnd.vn/quoc-te/tin-tuc/luc-luong-lien-hop-quoc-bat-dau-rut-khoi-lebanon-1071589"
+          }
+        ]
+      },
+      {
+        "headline": "Mỹ ký sắc lệnh tăng mạnh thuế nhập khẩu ô tô từ Canada lên 35 phần trăm",
+        "summary": "Tổng thống Mỹ Donald Trump vừa đặt bút ký sắc lệnh nâng thuế nhập khẩu đối với ô tô và phụ tùng ô tô có xuất xứ từ Canada lên mức 35 phần trăm. Quyết định tăng thêm 10 phần trăm so với mức thuế 25 phần trăm trước đó tạo ra áp lực nặng nề lên ngành công nghiệp ô tô Bắc Mỹ. Biện pháp bảo hộ thương mại mới làm dấy lên quan ngại sâu sắc về sự gián đoạn chuỗi cung ứng sản xuất xe hơi trong khu vực.",
+        "category": "Kinh tế quốc tế",
+        "experts": [],
+        "section": "world",
+        "sources": [
+          {
+            "name": "Quân đội Nhân dân",
+            "url": "https://www.qdnd.vn/quoc-te/tin-tuc/my-nang-thue-nhap-khau-o-to-va-phu-tung-tu-canada-len-35-1071593"
+          }
+        ]
+      },
+      {
+        "headline": "Lãnh đạo Cuba kêu gọi nhân dân kiên định đoàn kết vượt qua khó khăn nhân dịp năm mới",
+        "summary": "Nhân kỷ niệm 68 năm Cách mạng Cuba thành công, Đại tướng Raúl Castro Ruz cùng Chủ tịch Miguel Díaz-Canel đã gửi thông điệp năm mới khẳng định niềm tin vượt qua mọi trở ngại. Lãnh đạo đảo quốc Caribe kêu gọi toàn dân phát huy tinh thần tự lực để giải quyết bài toán kinh tế và năng lượng. Tuyên bố được đưa ra trong bối cảnh Cuba vừa trải qua căng thẳng an ninh sau vụ tập kích của Mỹ vào cơ sở cảng Havana.",
+        "category": "Chính trị thế giới",
+        "experts": [],
+        "section": "world",
+        "sources": [
+          {
+            "name": "Quân đội Nhân dân",
+            "url": "https://www.qdnd.vn/quoc-te/tin-tuc/dai-tuong-raul-castro-ruz-cuba-se-vuot-qua-moi-tro-ngai-1071585"
+          },
+          {
+            "name": "VietnamPlus (TTXVN)",
+            "url": "https://www.vietnamplus.vn/thong-diep-nam-moi-2027-chu-tich-cuba-keu-goi-doan-ket-vuot-qua-thach-thuc-post1157920.vnp"
+          },
+          {
+            "name": "VnExpress",
+            "url": "https://vnexpress.net/dai-tuong-raul-castro-cuba-se-vuot-qua-moi-tro-ngai-5162675.html"
+          }
+        ]
+      }
+    ],
+    "script": "Xin chào quý vị thính giả, đây là bản tin Tin tức hằng ngày phát sóng vào Thứ Bảy, ngày 2 tháng 1 năm 2027.\n\nBản tin hôm nay sẽ chuyển tới quý vị những nội dung đáng chú ý sau đây: Thông điệp đầu năm mới của Tổng Bí thư, Chủ tịch nước Tô Lâm khẳng định quyết tâm tăng tốc thực hiện thắng lợi các mục tiêu phát triển quốc gia; Chính thức có hiệu lực chính sách tăng lương tối thiểu vùng cùng nhiều gói an sinh xã hội mới; Ban Bí thư Trung ương Đảng chỉ đạo các địa phương tháo gỡ điểm nghẽn dự án và kiên quyết xử lý dứt điểm hơn 9.600 cơ sở nhà đất dôi dư; Triều Tiên lần đầu tuyên bố thử nghiệm thành công lá chắn đánh chặn tên lửa đạn đạo; và Lực lượng gìn giữ hòa bình Liên hợp quốc bắt đầu tiến trình rút quân khỏi Lebanon.\n\nThưa quý vị, mở đầu mục tin trong nước là thông điệp mang tính định hướng chiến lược của người đứng đầu Đảng và Nhà nước nhân dịp bước sang năm mới 2027. Đất nước ta bước vào năm bản lề tăng tốc thực hiện Nghị quyết Đại hội lần thứ 14 của Đảng với tinh thần tự lực, tự cường mạnh mẽ. Đây là nội dung cốt lõi trong bài viết mang tên Nội lực Việt Nam trong năm tăng tốc 2027 của Tổng Bí thư, Chủ tịch nước Tô Lâm vừa được công bố rộng rãi. Trong bài viết, Tổng Bí thư, Chủ tịch nước nhấn mạnh mục tiêu toàn quốc phấn đấu đạt mức tăng trưởng tổng sản phẩm nội địa từ 10 phần trăm trở lên trong nhiều năm tới, đồng thời kiên định giữ vững ổn định kinh tế vĩ mô và kiểm soát lạm phát để bảo vệ sức mua của đồng lương người lao động. Đáng chú ý, người đứng đầu Đảng và Nhà nước yêu cầu trước mỗi quyết định lớn, các cơ quan chức năng phải trả lời được hai câu hỏi then chốt: Người dân có thêm cơ hội gì để vươn lên, và người Việt Nam sẽ làm chủ thêm được điều gì. Báo Tuổi Trẻ và VnExpress đã trân trọng đăng tải toàn văn thông điệp này ngay trong ngày đầu năm mới. Bình luận về thông điệp trên, đại biểu Quốc hội Trịnh Thị Tú Anh thuộc đoàn Lâm Đồng cho rằng hai câu hỏi của Tổng Bí thư, Chủ tịch nước chính là thước đo rất thiết thực về chất lượng chính sách, đồng thời đòi hỏi Quốc hội phải tiếp tục đổi mới tư duy lập pháp để khơi thông nguồn lực phục vụ Nhân dân. Đại biểu Tạ Văn Hạ, Phó Chủ nhiệm Ủy ban Văn hóa và Xã hội của Quốc hội cũng nhận định với báo Tuổi Trẻ rằng thông điệp đầu năm đã khẳng định rõ yêu cầu nâng cao năng lực của chính người dân - chủ thể tạo nên mọi sự phát triển của đất nước. Việc giải quyết sớm các vướng mắc về đất đai và vốn ngay từ những ngày đầu năm 2027 sẽ là điểm mấu chốt cần theo dõi để biến tầm nhìn chiến lược thành của cải vật chất cụ thể cho xã hội.\n\nXin chuyển sang một thông tin dân sinh rất được người lao động cả nước quan tâm. Kể từ ngày 1 tháng 1 năm 2027, hàng loạt quy định mới về tiền lương và trợ cấp an sinh xã hội đã chính thức có hiệu lực thi hành trên phạm vi toàn quốc. Theo Nghị định 399 của Chính phủ, mức lương tối thiểu vùng đã tăng thêm từ 310.000 đồng đến 390.000 đồng mỗi tháng. Cụ thể, mức lương tháng tại vùng một tăng lên 5,7 triệu đồng, vùng hai lên 5,08 triệu đồng, vùng ba lên 4,45 triệu đồng và vùng bốn là 4,04 triệu đồng. Theo báo Tuổi Trẻ và báo Quân đội Nhân dân, các doanh nghiệp vi phạm trả lương thấp hơn mức sàn này sẽ bị phạt tiền lên tới 150 triệu đồng đối với tổ chức, đồng thời phải truy nộp đủ tiền lương kèm tiền lãi chậm trả. Bên cạnh đó, từ ngày hôm qua, phụ nữ sinh đủ hai con trước 35 tuổi tại các địa phương có mức sinh thấp được hỗ trợ trực tiếp tối thiểu 2 triệu đồng; học sinh, sinh viên có hoàn cảnh khó khăn cũng được nâng mức vay vốn ngân hàng chính sách lên tối đa 8 triệu đồng một tháng. Trao đổi trên báo Tuổi Trẻ, luật sư Trần Ngọc Thích, luật sư điều hành Công ty Luật Thích và các Cộng sự tại Thành phố Hồ Chí Minh khuyến nghị các doanh nghiệp cần khẩn trương rà soát lại vùng lương hoạt động, điều chỉnh hợp đồng lao động và tính toán lại mức đóng bảo hiểm xã hội để bảo đảm quyền lợi hợp pháp cho người lao động. Sự phối hợp chặt chẽ giữa chủ sử dụng lao động và tổ chức công đoàn trong những ngày đầu năm sẽ là yếu tố quyết định để chính sách mới đi vào cuộc sống một cách thực chất.\n\nTiếp tục chương trình là thông tin chỉ đạo quan trọng từ Ban Bí thư Trung ương Đảng nhằm tạo chuyển biến thực chất trong bộ máy chính quyền địa phương. Thay mặt Ban Bí thư, đồng chí Trần Cẩm Tú, Ủy viên Bộ Chính trị, Thường trực Ban Bí thư vừa ký ban hành Kết luận số 152 về tình hình các địa phương năm 2026 và phương hướng, nhiệm vụ năm 2027. Kết luận nêu rõ yêu cầu các tỉnh ủy, thành ủy phải chuyển mạnh trọng tâm chỉ đạo từ ban hành chủ trương sang tạo ra kết quả thực tế đo đếm được. Đặc biệt, Ban Bí thư giao nhiệm vụ cho các địa phương trong năm 2027 phải hoàn thành dứt điểm việc xử lý 9.662 cơ sở nhà đất dôi dư chưa có phương án giải quyết hoặc chưa đưa vào khai thác sử dụng. Báo Dân Trí và Đài Truyền hình Việt Nam cho biết, Ban Bí thư cũng chỉ đạo các cấp ủy khẩn trương xây dựng kịch bản tăng trưởng theo từng quý, kiên quyết tháo gỡ điểm nghẽn mặt bằng tại các dự án giao thông, năng lượng trọng điểm và xử lý nghiêm các hành vi đầu cơ tăng giá hàng hóa dịp Tết Nguyên đán. Đây là mệnh lệnh hành động đòi hỏi người đứng đầu cấp ủy và chính quyền cơ sở phải vào cuộc quyết liệt ngay từ tuần làm việc đầu tiên của năm mới.\n\nCũng liên quan đến các quyết sách phát triển dài hạn, Bộ Chính trị vừa ban hành chủ trương mới mang tính đột phá về an sinh và chất lượng cuộc sống. Đồng chí Thường trực Ban Bí thư Trần Cẩm Tú đã ký ban hành Kết luận số 151 của Bộ Chính trị về tiếp tục đẩy mạnh phát triển con người Việt Nam toàn diện trong kỷ nguyên mới. Theo phản ánh của báo Nhân Dân và báo VnExpress, điểm mới nổi bật của kết luận lần này là phương pháp tiếp cận chính sách xuyên suốt vòng đời, bảo đảm chăm sóc con người liên tục từ giai đoạn trước khi sinh cho đến tuổi già. Bộ Chính trị quán triệt sâu sắc quan điểm con người vừa là mục tiêu vừa là động lực của sự phát triển; yêu cầu ưu tiên tối đa nguồn lực chăm lo dinh dưỡng học đường, chăm sóc sức khỏe tâm thần và bảo vệ nhóm người yếu thế. Viện Hàn lâm Khoa học xã hội Việt Nam được giao trọng trách chủ trì nghiên cứu, xây dựng và định kỳ công bố bộ chỉ số phát triển con người Việt Nam toàn diện theo tiêu chuẩn quốc tế. Việc triển khai đồng bộ các giải pháp này hứa hẹn sẽ tạo nền tảng vững chắc để nâng cao thể lực và trí lực của các thế hệ người Việt Nam trong giai đoạn phát triển mới.\n\nChuyển sang thông tin dự báo thời tiết, đợt không khí lạnh mạnh đang tiếp tục tràn sâu xuống nước ta khiến nền nhiệt nhiều nơi giảm mạnh. Theo Trung tâm Dự báo Khí tượng Thủy văn Quốc gia phát đi lúc 20 giờ tối qua trên báo Nhân Dân, khối không khí lạnh đã bao trùm toàn bộ Bắc Bộ và Bắc Trung Bộ, sau đó lan rộng xuống Trung Trung Bộ. Tại miền Bắc, thời tiết duy trì trạng thái rét sâu kèm khô ráo, nhiệt độ về đêm và rạng sáng phổ biến từ 11 đến 14 độ C, vùng núi có nơi rét đậm dưới 8 độ C. Tại thủ đô Hà Nội, thời tiết không mưa, nền nhiệt thấp nhất đêm nay dự báo dao động trong khoảng 12 đến 14 độ C. Trong khi đó, các tỉnh từ Hà Tĩnh đến Quảng Ngãi chịu ảnh hưởng của đới gió đông bắc gây mưa rào, cục bộ có điểm mưa vừa đến mưa to. Cơ quan khí tượng cảnh báo sóng biển tại khu vực Bắc Biển Đông có thể cao từ 3 đến 5 mét, biển động rất mạnh, người dân và các phương tiện tàu thuyền cần đặc biệt lưu ý các biện pháp giữ an toàn tính mạng và phòng chống rét cho cây trồng, vật nuôi.\n\nXin chuyển sang phần tin chính trị thế giới với những diễn biến an ninh quốc tế vừa được ghi nhận trong 24 giờ qua.\n\nThưa quý vị, thông tin đầu tiên tại khu vực Đông Bắc Á đang thu hút sự chú ý đặc biệt của giới quan sát quân sự. Hãng thông tấn trung ương Triều Tiên đưa tin nhà lãnh đạo Kim Jong Un vừa tuyên bố hệ thống tên lửa phòng không mới của nước này đã đánh chặn thành công nhiều loại tên lửa đạn đạo trong cuộc thử nghiệm diễn ra ngày 16 tháng 12 năm 2026. Đây là lần đầu tiên trong lịch sử Bình Nhưỡng công khai tuyên bố sở hữu năng lực đánh chặn tên lửa đạn đạo, khẳng định nền công nghiệp quốc phòng đã đạt bước đột phá về công nghệ tiên tiến. Báo VnExpress và Thông tấn xã Việt Nam cho biết, cùng thời điểm, ông Kim Jong Un đã thị sát xưởng đóng tàu Nampo, nơi đang triển khai đóng một tàu chiến cỡ lớn có lượng giãn nước ước tính khoảng 10.000 tấn. Đánh giá về cơ sở vũ khí mới xuất hiện trong các hình ảnh của Triều Tiên, chuyên gia Shin Seung-ki tại Viện Phân tích Quốc phòng Hàn Quốc nhận định cơ sở này sở hữu các máy móc điều khiển tự động rất tân tiến và có đủ năng lực sản xuất hàng loạt hai hệ thống đánh chặn khác nhau cùng lúc. Báo cáo từ Bộ Thống nhất Hàn Quốc cho thấy trong năm 2026, nhà lãnh đạo Triều Tiên đã xuất hiện công khai tới 172 lần, trong đó các hoạt động thị sát quân sự chiếm tới 36 phần trăm. Động thái phô diễn lá chắn phòng không và hiện đại hóa hạm đội hải quân của Triều Tiên được nhận định sẽ tiếp tục làm gia tăng các bước tính toán răn đe chiến lược trên bán đảo Triều Tiên trong thời gian tới.\n\nTiếp theo là thông tin về hoạt động gìn giữ hòa bình tại khu vực Trung Đông. Báo Quân đội Nhân dân đưa tin, vào ngày 1 tháng 1 năm 2027, Lực lượng Lâm thời Liên hợp quốc tại Lebanon đã chính thức bắt đầu quy trình rút quân khỏi quốc gia này. Quyết định rút lực lượng được thực hiện ngay sau khi nhiệm kỳ hoạt động được Hội đồng Bảo an phê chuẩn của phái bộ kết thúc vào đêm ngày 31 tháng 12 năm 2026. Lực lượng gìn giữ hòa bình đã đảm nhiệm sứ mệnh giám sát ranh giới an ninh ở miền nam Lebanon trong nhiều năm qua, và việc chấm dứt hiện diện quân sự này đang đặt ra thách thức lớn đối với công tác duy trì ổn định tại điểm nóng biên giới giữa Lebanon và Israel trong bối cảnh các thỏa thuận an ninh mới vẫn đang được các bên thương lượng.\n\nCũng trong ngày hôm qua, căng thẳng thương mại Bắc Mỹ đã bất ngờ leo thang sau quyết định áp thuế mới từ Washington. Theo hãng tin Reuters đăng tải lại trên báo Quân đội Nhân dân lúc 22 giờ 58 phút, Tổng thống Mỹ Donald Trump đã chính thức ký sắc lệnh nâng thuế nhập khẩu đối với mặt hàng ô tô và linh kiện ô tô có xuất xứ từ Canada từ mức 25 phần trăm lên 35 phần trăm. Biện pháp nâng thuế thêm 10 điểm phần trăm diễn ra bất chấp những nỗ lực đối thoại của chính quyền Ottawa, giáng đòn mạnh vào mạng lưới cung ứng công nghiệp ô tô liên kết chặt chẽ qua biên giới giữa hai nước láng giềng. Động thái bảo hộ mới của Mỹ dự kiến sẽ gây xáo trộn chi phí sản xuất xe hơi tại thị trường Bắc Mỹ và tác động gián tiếp tới chuỗi giá trị ô tô toàn cầu, buộc các nhà sản xuất đa quốc gia phải tính toán lại cơ cấu nguồn cung ứng.\n\nKhép lại mục tin thế giới là những thông điệp đoàn kết đầy quyết tâm phát đi từ đảo quốc Cuba nhân dịp đầu năm mới. Thông tấn xã Việt Nam và báo Quân đội Nhân dân cho biết, ngày 1 tháng 1 năm 2027 đánh dấu tròn 68 năm Ngày Cách mạng Cuba thành công. Trong thông điệp gửi tới toàn thể người dân trên báo Granma, Đại tướng Raúl Castro Ruz khẳng định tinh thần đoàn kết và sự kiên định các nguyên tắc cách mạng sẽ là sức mạnh giúp nhân dân Cuba vượt qua mọi khó khăn để hướng tới năm 2027 tốt đẹp hơn. Cùng chung quan điểm, Chủ tịch Cuba Miguel Díaz-Canel đã biểu dương tinh thần kiên cường của nhân dân trong năm qua trước những áp lực nặng nề về kinh tế và năng lượng, đồng thời nhấn mạnh đất nước đang tích cực đẩy mạnh 176 chương trình kinh tế xã hội và phát triển năng lượng mặt trời. Theo báo VnExpress, thông điệp đầy tinh thần lạc quan của các nhà lãnh đạo Cuba được phát đi chỉ vài ngày sau khi Mỹ tiến hành tập kích cơ sở quân sự tại cảng Havana, phản ánh quyết tâm sắt đá của nhân dân Cuba trong việc bảo vệ độc lập, chủ quyền và ổn định đất nước.\n\nThưa quý vị, thông tin vừa rồi cũng đã khép lại bản tin Tin tức hằng ngày hôm nay, Thứ Bảy ngày 2 tháng 1 năm 2027. Cảm ơn quý vị thính giả đã quan tâm lắng nghe và đồng hành cùng chương trình. Kính chúc quý vị một kỳ nghỉ cuối tuần bình an, ấm áp bên gia đình. Xin kính chào tạm biệt và hẹn gặp lại quý vị trong các bản tin tiếp theo.",
+    "audio": "audio/2027-01-02.mp3",
+    "bytes": 3798812,
+    "duration": 633,
+    "voice": "Microsoft Edge TTS"
+  },
+  {
     "date": "2027-01-01",
     "date_label": "Thứ Sáu, ngày 1 tháng 1 năm 2027",
     "published": "2027-01-01T01:52:49.233025+07:00",
