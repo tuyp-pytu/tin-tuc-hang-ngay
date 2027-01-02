@@ -1,5 +1,212 @@
 [
   {
+    "date": "2027-01-03",
+    "date_label": "Chủ Nhật, ngày 3 tháng 1 năm 2027",
+    "published": "2027-01-03T00:28:31.652964+07:00",
+    "title": "Bản tin Tin tức hằng ngày ngày 3 tháng 1 năm 2027: Bộ Chính trị ban hành kết luận phát triển toàn diện con người Việt Nam và Căng thẳng quân sự leo thang tại Trung Đông",
+    "description": "Bản tin tổng hợp ngày 3 tháng 1 năm 2027 cập nhật chủ trương chiến lược của Bộ Chính trị về phát triển con người trọn vòng đời, cùng các quy hoạch hạ tầng giao thông quy mô lớn. Phần tin quốc tế tập trung phản ánh các diễn biến quân sự mới tại Trung Đông và đạo luật kiểm soát xuất khẩu chip của Mỹ chính thức có hiệu lực.",
+    "stories": [
+      {
+        "headline": "Bộ Chính trị ban hành kết luận về tiếp tục đẩy mạnh phát triển con người Việt Nam toàn diện trong kỷ nguyên mới",
+        "summary": "Thường trực Ban Bí thư Trần Cẩm Tú vừa thay mặt Bộ Chính trị ký ban hành Kết luận số 151 về phát triển con người Việt Nam toàn diện. Chủ trương mới yêu cầu hoàn thiện đồng bộ thể chế theo cách tiếp cận xuyên suốt vòng đời từ trước khi sinh đến tuổi già, đặt con người ở vị trí trung tâm của mọi chính sách phát triển. Viện Hàn lâm Khoa học xã hội Việt Nam được giao nghiên cứu xây dựng chỉ số phát triển con người toàn diện và định kỳ công bố báo cáo quốc gia.",
+        "category": "Chính trị – Xã hội",
+        "experts": [],
+        "section": "vn",
+        "sources": [
+          {
+            "name": "VTV",
+            "url": "https://vtv.vn/ket-luan-cua-bo-chinh-tri-ve-tiep-tuc-day-manh-phat-trien-con-nguoi-viet-nam-toan-dien-trong-ky-nguyen-moi-100261231214417496.htm"
+          },
+          {
+            "name": "VnExpress",
+            "url": "https://vnexpress.net/bo-chinh-tri-yeu-cau-phat-trien-con-nguoi-tu-truoc-khi-sinh-den-tuoi-gia-5162693.html"
+          }
+        ]
+      },
+      {
+        "headline": "Đề xuất gần 176.500 tỷ đồng mở rộng cao tốc Bắc - Nam lên 6 làn xe và ưu tiên hạ tầng kết nối quốc gia",
+        "summary": "Bộ Xây dựng vừa xem xét đề xuất đầu tư gần 176.500 tỷ đồng để mở rộng các đoạn tuyến thuộc cao tốc Bắc - Nam phía Đông lên quy mô sáu làn xe theo phương thức đối tác công tư. Cùng thời điểm, Bộ Xây dựng ban hành Kế hoạch thực hiện Chương trình hành động của Chính phủ về phát triển vùng và tổ chức không gian phát triển quốc gia. Trọng tâm của kế hoạch là tập trung nguồn lực phát triển hệ thống giao thông trục xương sống Bắc - Nam và các hành lang kinh tế Đông - Tây.",
+        "category": "Kinh tế – Hạ tầng",
+        "experts": [],
+        "section": "vn",
+        "sources": [
+          {
+            "name": "Báo Chính phủ",
+            "url": "https://baochinhphu.vn/de-xuat-dau-tu-gan-176500-ty-dong-mo-rong-cao-toc-bac-nam-len-6-lan-xe-102270102120434865.htm"
+          },
+          {
+            "name": "Báo Chính phủ",
+            "url": "https://baochinhphu.vn/uu-tien-xay-dung-ha-tang-giao-thong-truc-xuong-song-bac-nam-102270101131906379.htm"
+          }
+        ]
+      },
+      {
+        "headline": "Phê duyệt Chiến lược phát triển dịch vụ vận tải đến năm 2035, định hướng đến năm 2050",
+        "summary": "Phó Thủ tướng Thường trực Chính phủ Phạm Gia Túc ký Quyết định số 2668 phê duyệt Chiến lược phát triển dịch vụ vận tải đến năm 2035, định hướng đến năm 2050. Chiến lược đặt mục tiêu cắt giảm chi phí logistics, nâng cao năng lực cạnh tranh của vận tải Việt Nam vào nhóm dẫn đầu khu vực Đông Nam Á. Trong đó, hệ thống hạ tầng sẽ ưu tiên phát triển đường sắt tốc độ cao Bắc - Nam và đẩy nhanh mạng lưới đường sắt đô thị tại Hà Nội cùng Thành phố Hồ Chí Minh.",
+        "category": "Kinh tế – Giao thông",
+        "experts": [],
+        "section": "vn",
+        "sources": [
+          {
+            "name": "Nhân Dân",
+            "url": "https://nhandan.vn/phat-trien-dich-vu-van-tai-hien-dai-xanh-va-thong-minh-post1014981.html"
+          },
+          {
+            "name": "Báo Chính phủ",
+            "url": "https://baochinhphu.vn/phe-duyet-chien-luoc-phat-trien-dich-vu-van-tai-den-nam-2035-dinh-huong-den-nam-2050-102270101183611494.htm"
+          },
+          {
+            "name": "Dân Trí",
+            "url": "https://dantri.com.vn/thoi-su/tap-trung-phat-trien-duong-sat-toc-do-cao-day-nhanh-metro-o-ha-noi-tphcm-20270102061130611.htm"
+          }
+        ]
+      },
+      {
+        "headline": "Việt Nam phản đối hành động quân sự tại Trung Đông, công dân Việt Nam tại Israel và Iran an toàn",
+        "summary": "Người phát ngôn Bộ Ngoại giao Phạm Thu Hằng nhấn mạnh Việt Nam phản đối các hành động tấn công quân sự vào quốc gia có chủ quyền và kêu gọi các bên chấm dứt xung đột, giải quyết bất đồng bằng đối thoại hòa bình. Đại sứ quán Việt Nam tại Israel và Iran thông báo đến nay chưa ghi nhận công dân Việt Nam nào bị thương vong. Các cơ quan đại diện ngoại giao tiếp tục duy trì đường dây nóng bảo hộ và khuyến cáo công dân nâng cao cảnh giác, hạn chế đi lại.",
+        "category": "Đối ngoại",
+        "experts": [],
+        "section": "vn",
+        "sources": [
+          {
+            "name": "Nhân Dân",
+            "url": "https://nhandan.vn/phan-ung-cua-viet-nam-ve-tinh-hinh-cang-thang-leo-thang-tai-trung-dong-post1014986.html"
+          },
+          {
+            "name": "Nhân Dân",
+            "url": "https://nhandan.vn/dai-su-quan-viet-nam-tai-israel-ra-thong-bao-khan-post1014956.html"
+          },
+          {
+            "name": "Nhân Dân",
+            "url": "https://nhandan.vn/cong-dan-viet-nam-van-an-toan-trong-cac-cuoc-khong-kich-tai-iran-post1014957.html"
+          },
+          {
+            "name": "Quân đội Nhân dân",
+            "url": "https://www.qdnd.vn/quoc-te/tin-tuc/dai-su-quan-viet-nam-tai-israel-ra-thong-bao-khan-1071641"
+          }
+        ]
+      },
+      {
+        "headline": "Tai nạn giao thông giảm sâu trong ngày nghỉ thứ hai dịp Tết Dương lịch năm 2027",
+        "summary": "Theo Cục Cảnh sát giao thông, trong ngày 2 tháng 1 cả nước xảy ra 51 vụ tai nạn giao thông trên đường bộ, giảm hơn 42 phần trăm số người tử vong so với cùng kỳ năm trước. Lực lượng chức năng toàn quốc đã lập biên bản xử lý gần 16.000 trường hợp vi phạm trật tự an toàn giao thông. Trong đó, các đơn vị đã phát hiện và xử lý hơn 3.200 trường hợp vi phạm nồng độ cồn.",
+        "category": "Xã hội – An ninh trật tự",
+        "experts": [],
+        "section": "vn",
+        "sources": [
+          {
+            "name": "Nhân Dân",
+            "url": "https://nhandan.vn/tai-nan-giao-thong-giam-sau-trong-ngay-nghi-thu-hai-dip-tet-duong-lich-2027-post1014979.html"
+          },
+          {
+            "name": "Báo Chính phủ",
+            "url": "https://baochinhphu.vn/ngay-nghi-le-thu-2-xu-ly-hon-3200-truong-hop-vi-pham-nong-do-con-102270102191148515.htm"
+          },
+          {
+            "name": "Báo Chính phủ",
+            "url": "https://baochinhphu.vn/xu-ly-hon-15000-truong-hop-vi-pham-trat-tu-an-toan-giao-thong-trong-ngay-dau-nam-2027-102270101182107495.htm"
+          },
+          {
+            "name": "Quân đội Nhân dân",
+            "url": "https://www.qdnd.vn/phap-luat/tin-tuc/xu-ly-hon-5-200-truong-hop-vi-pham-nong-do-con-trong-hai-ngay-dau-nam-2027-1071651"
+          }
+        ]
+      },
+      {
+        "headline": "Căng thẳng quân sự bùng phát tại Trung Đông, năm đại sứ quán Mỹ bị tập kích",
+        "summary": "Mỹ và Israel triển khai chiến dịch quân sự hiệp đồng đánh phá nhiều mục tiêu quân sự và cơ sở hạt nhân tại Iran, khiến ít nhất 97 người thiệt mạng. Phía Iran sau đó tiến hành các đợt trả đũa bằng tên lửa và thiết bị bay không người lái nhắm vào năm đại sứ quán Mỹ tại các nước vùng Vịnh. Liên hợp quốc cùng Liên minh châu Âu và Nga đã lên tiếng cảnh báo thảm họa đối với dân thường, đồng thời kêu gọi các bên ngừng bắn khẩn cấp.",
+        "category": "Thế giới",
+        "experts": [
+          "Volker Türk, Cao ủy Nhân quyền Liên hợp quốc — Cảnh báo dân thường khắp khu vực sẽ gánh chịu hậu quả chết chóc và tàn phá trên quy mô kinh hoàng, đồng thời kêu gọi các bên lùi bước khỏi bờ vực vì không ai phải trả giá cho sự thất bại của đối thoại chính trị — theo báo Nhân Dân"
+        ],
+        "section": "world",
+        "sources": [
+          {
+            "name": "Nhân Dân",
+            "url": "https://nhandan.vn/lien-hop-quoc-canh-bao-dau-kho-cho-dan-thuong-5-dai-su-quan-my-tren-khap-trung-dong-bi-tan-cong-post1014990.html"
+          },
+          {
+            "name": "Nhân Dân",
+            "url": "https://nhandan.vn/xung-dot-tai-trung-dong-eu-keu-goi-kiem-che-toi-da-nga-len-an-hanh-dong-gay-han-post1014978.html"
+          },
+          {
+            "name": "Nhân Dân",
+            "url": "https://nhandan.vn/israel-xac-nhan-tan-cong-co-so-lam-giau-urani-nha-khoa-hoc-hat-nhan-iran-thiet-mang-post1014977.html"
+          },
+          {
+            "name": "Nhân Dân",
+            "url": "https://nhandan.vn/nhieu-nuoc-trung-dong-ap-dung-bien-phap-an-ninh-hang-khong-post1014967.html"
+          }
+        ]
+      },
+      {
+        "headline": "Đạo luật kiểm soát xuất khẩu chip bán dẫn của Mỹ chính thức có hiệu lực",
+        "summary": "Đạo luật Hiện đại hóa Kiểm soát Xuất khẩu năm 2026 của Mỹ chính thức có hiệu lực vào ngày 2 tháng 1 sau khi Tổng thống Donald Trump từ chối phủ quyết văn bản này. Quy định mới siết chặt quyền tiếp cận của Trung Quốc đối với thiết bị sản xuất chip tiên tiến và buộc các đối tác thương mại phải tuân thủ chính sách kiểm soát công nghệ của Mỹ. Phía Bắc Kinh tuyên bố đạo luật làm suy yếu nghiêm trọng quan hệ song phương và cảnh báo sẽ có biện pháp đáp trả thích đáng.",
+        "category": "Thế giới",
+        "experts": [],
+        "section": "world",
+        "sources": [
+          {
+            "name": "Nhân Dân",
+            "url": "https://nhandan.vn/dao-luat-kiem-soat-xuat-khau-chip-cua-my-chinh-thuc-co-hieu-luc-post1014991.html"
+          },
+          {
+            "name": "VietnamPlus (TTXVN)",
+            "url": "https://www.vietnamplus.vn/dao-luat-kiem-soat-xuat-khau-chip-cua-my-chinh-thuc-co-hieu-luc-post1158045.vnp"
+          }
+        ]
+      },
+      {
+        "headline": "Quốc hội Mỹ khóa mới gia tăng sức ép luận tội Tổng thống Donald Trump sau đòn không kích Iran",
+        "summary": "Các nghị sĩ Đảng Dân chủ chuẩn bị trình điều khoản luận tội Tổng thống Donald Trump ngay trong ngày làm việc đầu tiên của Quốc hội Mỹ khóa 120 vào ngày 3 tháng 1. Động thái này xuất phát từ việc ông Trump ra lệnh không kích Iran và Cuba mà không xin phép quốc hội trước thời điểm chuyển giao quyền lực lưỡng viện. Lãnh đạo phe Dân chủ tại Thượng viện và Hạ viện cam kết sẽ sử dụng mọi công cụ hiến định để chấm dứt can thiệp quân sự tốn kém.",
+        "category": "Thế giới",
+        "experts": [],
+        "section": "world",
+        "sources": [
+          {
+            "name": "Quân đội Nhân dân",
+            "url": "https://www.qdnd.vn/quoc-te/tin-tuc/quoc-hoi-my-gia-tang-suc-ep-len-chinh-quyen-tong-thong-donald-trump-1071621"
+          },
+          {
+            "name": "VnExpress",
+            "url": "https://vnexpress.net/nghi-si-my-doi-luan-toi-tong-thong-trump-vi-tap-kich-iran-cuba-5162834.html"
+          },
+          {
+            "name": "VnExpress",
+            "url": "https://vnexpress.net/ly-do-ong-trump-tan-cong-iran-ngay-truoc-gio-dang-dan-chu-kiem-soat-quoc-hoi-5162749.html"
+          },
+          {
+            "name": "VnExpress",
+            "url": "https://vnexpress.net/phe-dan-chu-quyet-tam-cham-dut-cuoc-chien-o-iran-5162755.html"
+          }
+        ]
+      },
+      {
+        "headline": "Anh trở thành quốc gia châu Âu đầu tiên áp dụng lệnh cấm bán thuốc lá theo thế hệ",
+        "summary": "Từ đầu năm 2027, Đạo luật Thuốc lá và Thuốc lá điện tử của Anh chính thức cấm bán thuốc lá cho những người sinh từ ngày 1 tháng 1 năm 2009 trở đi. Quy định mới tăng độ tuổi mua thuốc lá thêm một tuổi mỗi năm, đưa Anh thành quốc gia thứ hai trên thế giới áp dụng biện pháp này sau Maldives. Chính phủ Anh kỳ vọng chính sách mới sẽ ngăn chặn tình trạng nghiện khói thuốc ở thanh thiếu niên và giảm tải chi phí điều trị y tế.",
+        "category": "Thế giới",
+        "experts": [
+          "Michelle Mitchell, Giám đốc điều hành Quỹ Nghiên cứu ung thư Anh (Cancer Research UK) — Hoan nghênh quy định mới giúp bảo vệ hơn 14 triệu thanh thiếu niên trước tác hại thuốc lá và khẳng định việc thực thi thời gian tới sẽ mang tính quyết định — theo Báo điện tử Chính phủ"
+        ],
+        "section": "world",
+        "sources": [
+          {
+            "name": "Báo Chính phủ",
+            "url": "https://baochinhphu.vn/quoc-gia-dau-tien-o-chau-au-cam-ban-thuoc-la-theo-the-he-102270102063520211.htm"
+          },
+          {
+            "name": "Thanh Niên",
+            "url": "https://thanhnien.vn/tin-tuc-quoc-te-ngay-21-ro-tin-israel-muon-ha-lanh-tu-toi-cao-iran-185270102064200233.htm"
+          }
+        ]
+      }
+    ],
+    "script": "Xin kính chào quý vị thính giả. Đây là chương trình Tin tức hằng ngày phát sóng vào Chủ Nhật, ngày 3 tháng 1 năm 2027. Bản tin hôm nay có những nội dung đáng chú ý sau đây: Bộ Chính trị ban hành kết luận phát triển con người Việt Nam toàn diện xuyên suốt vòng đời. Đề xuất gần 176.500 tỷ đồng mở rộng cao tốc Bắc - Nam lên sáu làn xe. Xung đột quân sự bùng phát dữ dội tại Trung Đông, năm đại sứ quán Mỹ bị nhắm mục tiêu. Đạo luật kiểm soát xuất khẩu chip bán dẫn của Mỹ chính thức có hiệu lực. Và Vương quốc Anh trở thành quốc gia đầu tiên ở châu Âu cấm bán thuốc lá theo thế hệ.\n\nPhát triển con người là mục tiêu và động lực trung tâm của sự phát triển đất nước. Thường trực Ban Bí thư Trần Cẩm Tú vừa thay mặt Bộ Chính trị ký ban hành Kết luận số 151 về tiếp tục đẩy mạnh phát triển con người Việt Nam toàn diện trong kỷ nguyên mới. Văn bản nhấn mạnh yêu cầu hoàn thiện đồng bộ thể chế theo cách tiếp cận xuyên suốt vòng đời, từ giai đoạn trước khi sinh đến tuổi già. Bộ Chính trị yêu cầu các cấp ủy đảng và chính quyền rà soát, sửa đổi các chính sách liên quan, khắc phục khoảng trống và tình trạng chồng chéo giữa các giai đoạn chuyển tiếp. Nguồn lực đầu tư sẽ được ưu tiên cho các giai đoạn nền tảng và những địa bàn khó khăn. Cùng với giáo dục và việc làm, công tác chăm sóc sức khỏe chú trọng quản lý theo vòng đời, dinh dưỡng học đường và thích ứng với già hóa dân số. Theo báo điện tử VnExpress và Đài Truyền hình Việt Nam, Bộ Chính trị giao Viện Hàn lâm Khoa học xã hội Việt Nam nghiên cứu, thử nghiệm chỉ số phát triển con người Việt Nam toàn diện và định kỳ công bố báo cáo quốc gia. Đây là cơ sở khoa học để phân bổ nguồn lực quốc gia minh bạch và hiệu quả hơn trong giai đoạn tới.\n\nXin chuyển sang thông tin về hạ tầng giao thông trọng điểm. Tuyến cao tốc Bắc - Nam phía Đông đang được đề xuất mở rộng lên quy mô sáu làn xe với tổng kinh phí gần 176.500 tỷ đồng. Theo thông tin từ Báo điện tử Chính phủ, dự án dự kiến triển khai theo phương thức đối tác công tư. Cụ thể, mười lăm đoạn tuyến đầu tư bằng ngân sách trước đây sẽ chia thành hai dự án hợp đồng BOT, gồm đoạn Mai Sơn - Cam Lộ dài khoảng 415 km và đoạn Quảng Ngãi - Dầu Giây dài 551 km. Ba đoạn tuyến BOT hiện hữu gồm Diễn Châu - Bãi Vọt, Nha Trang - Cam Lâm và Cam Lâm - Vĩnh Hảo có tổng chiều dài 178 km với mức đầu tư sơ bộ hơn 26.000 tỷ đồng. Ngân sách nhà nước dự kiến hỗ trợ khoảng sáu mươi đến bảy mươi phần trăm chi phí mở rộng các đoạn này. Đi cùng đề xuất trên, Bộ Xây dựng vừa ban hành Kế hoạch thực hiện Chương trình hành động của Chính phủ về phát triển vùng. Kế hoạch xác định ưu tiên hàng đầu là hoàn thiện hạ tầng trục xương sống Bắc - Nam và các hành lang Đông - Tây thế hệ mới. Các nhà đầu tư dự kiến sẽ hoàn thiện và báo cáo phương án tài chính chi tiết với Bộ Xây dựng trước ngày 20 tháng 1.\n\nCũng trong lĩnh vực giao thông vận tải, Phó Thủ tướng Thường trực Chính phủ Phạm Gia Túc vừa ký Quyết định số 2668 phê duyệt Chiến lược phát triển dịch vụ vận tải đến năm 2035, định hướng đến năm 2050. Theo báo Nhân Dân, chiến lược đặt mục tiêu xây dựng mạng lưới vận tải hiện đại, xanh và thông minh, đưa năng lực cạnh tranh của Việt Nam vào nhóm dẫn đầu khu vực Đông Nam Á. Đến năm 2035, ngành vận tải phấn đấu vận chuyển trên 17 tỷ lượt hành khách và khoảng 7,4 tỷ tấn hàng hóa mỗi năm. Điểm nhấn chiến lược là ưu tiên phát triển đường sắt tốc độ cao trục Bắc - Nam, đẩy nhanh xây dựng mạng lưới tàu điện ngầm tại Thủ đô Hà Nội và Thành phố Hồ Chí Minh, đồng thời đầu tư đồng bộ hệ thống cảng nước sâu quốc tế. Việc phát triển đồng bộ này được kỳ vọng sẽ kéo giảm đáng kể chi phí logistics cho các doanh nghiệp sản xuất và xuất khẩu.\n\nLiên quan đến tình hình bất ổn tại khu vực Trung Đông, ngày 2 tháng 1, Người phát ngôn Bộ Ngoại giao Phạm Thu Hằng tuyên bố Việt Nam phản đối các hành động tấn công quân sự vào những quốc gia có chủ quyền. Theo báo Nhân Dân và báo Quân đội Nhân dân, Việt Nam kêu gọi các bên liên quan chấm dứt ngay xung đột quân sự, kiên trì đàm phán trên cơ sở luật pháp quốc tế và Hiến chương Liên hợp quốc. Về công tác bảo hộ công dân, Đại sứ quán Việt Nam tại Israel và Đại sứ Việt Nam tại Iran Nguyễn Lương Ngọc xác nhận đến sáng ngày 2 tháng 1 chưa ghi nhận trường hợp công dân Việt Nam nào bị thương vong. Các đại sứ quán khuyến cáo công dân tại địa bàn tuân thủ nghiêm quy định an ninh sở tại, hạn chế đi lại và duy trì liên lạc thường xuyên qua các số đường dây nóng khẩn cấp.\n\nKhép lại phần tin trong nước là ghi nhận về trật tự an toàn giao thông trong kỳ nghỉ Tết Dương lịch 2027. Theo số liệu từ Cục Cảnh sát giao thông được đăng tải trên báo Nhân Dân và Báo điện tử Chính phủ, trong ngày 2 tháng 1, cả nước xảy ra 51 vụ tai nạn giao thông trên đường bộ, làm tử vong 26 người và bị thương 30 người. So với cùng kỳ năm 2026, số vụ tai nạn giảm hơn hai mươi mốt phần trăm và số người tử vong giảm hơn bốn mươi hai phần trăm. Trên các tuyến giao thông, lực lượng cảnh sát giao thông đã lập biên bản xử lý gần 16.000 trường hợp vi phạm. Trong đó, có hơn 3.200 tài xế vi phạm nồng độ cồn và hơn 3.700 trường hợp chạy quá tốc độ. Công tác tuần tra kiểm soát xử lý nghiêm các hành vi vi phạm nguy hiểm kết hợp camera giám sát thông minh đã giúp kiềm chế đáng kể các vụ va chạm nghiêm trọng trên toàn quốc.\n\nTiếp tục bản tin, xin mời quý vị cùng chuyển sang chuyên mục Chính trị thế giới với những diễn biến quốc tế nổi bật.\n\nTình hình Trung Đông đang đứng trước nguy cơ bùng nổ chiến tranh diện rộng sau các đợt không kích dữ dội giữa Mỹ, Israel và Iran. Báo Nhân Dân cho biết quân đội Mỹ và Israel đã điều động hơn 200 chiến đấu cơ tập kích hàng loạt trung tâm chỉ huy, cơ sở hạt nhân và khu vực công nghiệp tại Tehran cùng nhiều thành phố của Iran, khiến ít nhất 97 người thiệt mạng. Ngay sau đó, Tehran đã phóng tên lửa và máy bay không người lái trả đũa vào năm đại sứ quán của Mỹ tại Saudi Arabia, Qatar, Kuwait, Bahrain và Iraq. Các cuộc tấn công khiến một số tòa nhà ngoại giao bốc cháy và hư hại. Trước diễn biến này, nhiều quốc gia Trung Đông đã lập tức đóng cửa không phận và điều chỉnh các tuyến bay quốc tế. Lên tiếng về xung đột, Cao ủy Nhân quyền Liên hợp quốc Volker Türk cảnh báo thường dân sẽ tiếp tục chịu đựng đau khổ trên quy mô kinh hoàng, đồng thời khẩn thiết kêu gọi các bên lùi bước khỏi bờ vực chiến tranh. Liên minh châu Âu và Nga cũng kêu gọi ngừng bắn ngay lập tức để bảo đảm an ninh năng lượng toàn cầu. Tình hình căng thẳng tại đây đang đặt ra thách thức lớn đối với giá dầu thế giới và hoạt động hàng hải quốc tế.\n\nTại nước Mỹ, một đạo luật công nghệ có tác động sâu rộng đã chính thức có hiệu lực vào ngày 2 tháng 1. Thông tấn xã Việt Nam và báo Nhân Dân đưa tin Đạo luật Hiện đại hóa Kiểm soát Xuất khẩu năm 2026 bắt đầu áp dụng sau khi Tổng thống Donald Trump từ chối quyền phủ quyết và để văn bản tự động thành luật. Đạo luật này thiết lập các rào cản kỹ thuật nghiêm ngặt đối với xuất khẩu vi mạch và linh kiện bán dẫn tiên tiến. Quy định mới trực tiếp thu hẹp khả năng tiếp cận của các doanh nghiệp Trung Quốc với thiết bị quang khắc chính xác cao từ các tập đoàn lớn như ASML của Hà Lan. Các đối tác thương mại quốc tế buộc phải lựa chọn tuân thủ biện pháp kiểm soát của Mỹ hoặc chịu chế tài trừng phạt. Phía Trung Quốc đã lên tiếng chỉ trích mạnh mẽ, coi đây là hành động làm tổn hại sâu sắc quan hệ song phương và cảnh báo sẽ thực hiện các biện pháp đáp trả kinh tế tương xứng.\n\nCũng liên quan đến chính trường Washington, các nghị sĩ Đảng Dân chủ đang chuẩn bị thủ tục luận tội Tổng thống Donald Trump ngay trong ngày làm việc đầu tiên của Quốc hội Mỹ khóa 120. Báo VnExpress đưa tin Hạ nghị sĩ Ro Khanna và cộng sự dự kiến đệ trình các điều khoản luận tội lên Hạ viện vào ngày 3 tháng 1, cáo buộc ông Trump phát động chiến dịch quân sự trái phép vào Iran và Cuba. Phe Dân chủ hiện nắm quyền kiểm soát lưỡng viện sau cuộc bầu cử giữa kỳ năm 2026. Lãnh đạo phe Dân chủ tại Thượng viện Chuck Schumer và nghị sĩ Hakeem Jeffries tuyên bố sẽ thúc đẩy một dự luật có tính ràng buộc pháp lý theo Đạo luật Quyền lực Chiến tranh trong tuần tới nhằm chấm dứt tài trợ cho các chiến dịch can thiệp quân sự tốn kém. Dù vậy, giới quan sát nhận định phe Dân chủ vẫn đứng trước thế tiến thoái lưỡng nan do lo ngại việc cắt giảm ngân sách bất ngờ có thể ảnh hưởng đến sự an toàn của lực lượng quân đội Mỹ đang đồn trú tại Trung Đông.\n\nChuyển sang một chính sách xã hội đáng chú ý tại châu Âu, nước Anh đã chính thức trở thành quốc gia đầu tiên ở châu lục này cấm bán thuốc lá theo thế hệ. Báo điện tử Chính phủ và báo Thanh Niên cho biết Đạo luật Thuốc lá và Thuốc lá điện tử của Anh chính thức có hiệu lực từ ngày 1 tháng 1. Theo đó, bất kỳ ai sinh từ ngày 1 tháng 1 năm 2009 trở về sau sẽ vĩnh viễn không được phép mua thuốc lá hợp pháp trên lãnh thổ nước này. Độ tuổi mua thuốc lá tối thiểu sẽ tự động tăng thêm một tuổi sau mỗi năm. Những cửa hàng bán lẻ vi phạm có thể bị phạt tại chỗ 200 bảng Anh và mức phạt có thể lên tới 2.500 bảng nếu tái phạm ra tòa. Đánh giá về bước đi này, bà Michelle Mitchell, Giám đốc điều hành Tổ chức Nghiên cứu ung thư Anh, hoan nghênh chính sách mới và khẳng định quy định sẽ bảo vệ hơn 14 triệu thanh thiếu niên trước hiểm họa ung thư, đồng thời nhấn mạnh việc giám sát thực thi thời gian tới sẽ đóng vai trò quyết định.\n\nBản tin Tin tức hằng ngày Chủ Nhật, ngày 3 tháng 1 năm 2027 xin được tạm dừng tại đây. Chúng tôi đã gửi tới quý vị những diễn biến đáng chú ý về chính sách phát triển con người của Bộ Chính trị, kế hoạch hạ tầng giao thông trọng điểm và tình hình an ninh thế giới đang biến động phức tạp. Ngày mai, chúng tôi sẽ tiếp tục cập nhật phản ứng của các bên tại kỳ họp mở màn của Quốc hội Mỹ khóa mới cũng như diễn biến an ninh tại Trung Đông. Cảm ơn quý vị thính giả đã quan tâm lắng nghe. Kính chúc quý vị một ngày nghỉ cuối tuần an lành và hẹn gặp lại trong các bản tin tiếp theo.",
+    "audio": "audio/2027-01-03.mp3",
+    "bytes": 3309500,
+    "duration": 552,
+    "voice": "Microsoft Edge TTS"
+  },
+  {
     "date": "2027-01-02",
     "date_label": "Thứ Bảy, ngày 2 tháng 1 năm 2027",
     "published": "2027-01-02T01:54:54.987783+07:00",
